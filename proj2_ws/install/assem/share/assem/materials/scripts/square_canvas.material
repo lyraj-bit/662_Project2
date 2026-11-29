@@ -1,0 +1,14 @@
+material Custom/SquareCanvas
+ {
+    technique
+    {
+       pass
+        {
+          lighting off
+          texture_unit
+          {
+            texture Square_-_black_simple.png
+          }
+       }   
+    }
+ }
