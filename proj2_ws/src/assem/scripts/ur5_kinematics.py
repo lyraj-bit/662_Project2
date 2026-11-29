@@ -1,9 +1,3 @@
-"""UR5 kinematics and a pen-down resolved-rate controller. Pure numpy, no ROS.
-
-Everything is expressed in the DH `base` frame (z up if the robot is mounted upright).
-Note that ROS's `base_link` is this frame rotated 180 deg about z.
-"""
-
 import numpy as np
 
 # UR5 standard DH parameters (joint 1 first). Verify these against your URDF!

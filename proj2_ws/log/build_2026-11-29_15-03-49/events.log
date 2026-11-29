@@ -1,0 +1,520 @@
+[0.000000] (-) TimerEvent: {}
+[0.000138] (assem) JobQueued: {'identifier': 'assem', 'dependencies': OrderedDict()}
+[0.000165] (odometry) JobQueued: {'identifier': 'odometry', 'dependencies': OrderedDict()}
+[0.000607] (assem) JobStarted: {'identifier': 'assem'}
+[0.012196] (odometry) JobStarted: {'identifier': 'odometry'}
+[0.018407] (assem) JobProgress: {'identifier': 'assem', 'progress': 'cmake'}
+[0.021048] (assem) JobProgress: {'identifier': 'assem', 'progress': 'build'}
+[0.021928] (assem) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem', '--', '-j8', '-l8'], 'cwd': '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'rylandf'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/rylandf'), ('OLDPWD', '/home/rylandf/ENPM662/662_Project2'), ('DESKTOP_SESSION', 'ubuntu'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('SYSTEMD_EXEC_PID', '2548'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLCON_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'rylandf'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'rylandf'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/ryland-desktop:@/tmp/.ICE-unix/1961,unix/ryland-desktop:/tmp/.ICE-unix/1961'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/09b2fb5a_7b8b_46c5_8bac_62889c14b556'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.93'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem'), ('TURTLEBOT3_MODEL', 'burger'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble')]), 'shell': False}
+[0.023734] (odometry) JobProgress: {'identifier': 'odometry', 'progress': 'cmake'}
+[0.024219] (odometry) Command: {'cmd': ['/usr/bin/cmake', '/home/rylandf/ENPM662/662_Project2/proj2_ws/src/odometry', '-DCMAKE_INSTALL_PREFIX=/home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry'], 'cwd': '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'rylandf'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/rylandf'), ('OLDPWD', '/home/rylandf/ENPM662/662_Project2'), ('DESKTOP_SESSION', 'ubuntu'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('SYSTEMD_EXEC_PID', '2548'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLCON_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'rylandf'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'rylandf'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/ryland-desktop:@/tmp/.ICE-unix/1961,unix/ryland-desktop:/tmp/.ICE-unix/1961'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/09b2fb5a_7b8b_46c5_8bac_62889c14b556'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.93'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry'), ('TURTLEBOT3_MODEL', 'burger'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble')]), 'shell': False}
+[0.078554] (assem) CommandEnded: {'returncode': 0}
+[0.080832] (assem) JobProgress: {'identifier': 'assem', 'progress': 'install'}
+[0.093801] (assem) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem'], 'cwd': '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'rylandf'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/rylandf'), ('OLDPWD', '/home/rylandf/ENPM662/662_Project2'), ('DESKTOP_SESSION', 'ubuntu'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('SYSTEMD_EXEC_PID', '2548'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLCON_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'rylandf'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'rylandf'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/ryland-desktop:@/tmp/.ICE-unix/1961,unix/ryland-desktop:/tmp/.ICE-unix/1961'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/09b2fb5a_7b8b_46c5_8bac_62889c14b556'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.93'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem'), ('TURTLEBOT3_MODEL', 'burger'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble')]), 'shell': False}
+[0.097282] (odometry) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.099640] (-) TimerEvent: {}
+[0.101531] (assem) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[0.104327] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf\n'}
+[0.104489] (assem) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem copy.csv\n'}
+[0.104549] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.csv\n'}
+[0.104603] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.csv\n'}
+[0.104653] (assem) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf.xacro\n'}
+[0.104699] (assem) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf copy.xacro\n'}
+[0.104746] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.urdf.xacro\n'}
+[0.104793] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes\n'}
+[0.104838] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_three_link.STL\n'}
+[0.104887] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_six_link.STL\n'}
+[0.105171] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/pen_link.STL\n'}
+[0.105782] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_four_link.STL\n'}
+[0.105887] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_two_link.STL\n'}
+[0.105944] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_one_link.STL\n'}
+[0.106269] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_five_link.STL\n'}
+[0.106483] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/camera_link.STL\n'}
+[0.106638] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/base_link.STL\n'}
+[0.106766] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch\n'}
+[0.106820] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/teleop.launch.py\n'}
+[0.106868] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/spawn_robot_ros2.launch.py\n'}
+[0.106915] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch\n'}
+[0.106960] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/debug.launch.py\n'}
+[0.107010] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/robot_description_publisher.py\n'}
+[0.107065] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch\n'}
+[0.107110] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch.py\n'}
+[0.107154] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch.py\n'}
+[0.107199] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds\n'}
+[0.107243] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/model.config\n'}
+[0.107286] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/empty_world.world\n'}
+[0.107339] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config\n'}
+[0.107383] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/joint_names_assem.yaml\n'}
+[0.107427] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/control.yaml\n'}
+[0.107471] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf\n'}
+[0.107514] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem copy.csv\n'}
+[0.107558] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.csv\n'}
+[0.107602] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.csv\n'}
+[0.107646] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf.xacro\n'}
+[0.107689] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf copy.xacro\n'}
+[0.107741] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.urdf.xacro\n'}
+[0.107786] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes\n'}
+[0.107830] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_three_link.STL\n'}
+[0.107874] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_six_link.STL\n'}
+[0.107918] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/pen_link.STL\n'}
+[0.107967] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_four_link.STL\n'}
+[0.108020] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_two_link.STL\n'}
+[0.108072] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_one_link.STL\n'}
+[0.108119] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_five_link.STL\n'}
+[0.108163] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/camera_link.STL\n'}
+[0.108207] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/base_link.STL\n'}
+[0.108252] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch\n'}
+[0.108295] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/teleop.launch.py\n'}
+[0.108340] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/spawn_robot_ros2.launch.py\n'}
+[0.108385] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch\n'}
+[0.108429] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/debug.launch.py\n'}
+[0.108474] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/robot_description_publisher.py\n'}
+[0.108524] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch\n'}
+[0.108585] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch.py\n'}
+[0.108633] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch.py\n'}
+[0.108679] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds\n'}
+[0.108726] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/model.config\n'}
+[0.108778] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/empty_world.world\n'}
+[0.108827] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials\n'}
+[0.108890] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log\n'}
+[0.108941] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/latest_build\n'}
+[0.109017] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/COLCON_IGNORE\n'}
+[0.109087] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/build_2026-11-28_22-04-38\n'}
+[0.109138] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/build_2026-11-28_22-04-38/events.log\n'}
+[0.109209] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/build_2026-11-28_22-04-38/logger_all.log\n'}
+[0.109256] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/latest\n'}
+[0.109315] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/textures\n'}
+[0.109384] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/textures/Square_-_black_simple.png\n'}
+[0.109489] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install\n'}
+[0.109544] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.sh\n'}
+[0.109597] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.ps1\n'}
+[0.109647] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/COLCON_IGNORE\n'}
+[0.109717] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.zsh\n'}
+[0.109768] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/_local_setup_util_sh.py\n'}
+[0.109815] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.zsh\n'}
+[0.109861] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.bash\n'}
+[0.109911] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.sh\n'}
+[0.109961] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/_local_setup_util_ps1.py\n'}
+[0.110424] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.ps1\n'}
+[0.110861] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/.colcon_install_layout\n'}
+[0.110972] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.bash\n'}
+[0.111066] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/scripts\n'}
+[0.111118] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/scripts/square_canvas.material\n'}
+[0.111167] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build\n'}
+[0.111258] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build/COLCON_IGNORE\n'}
+[0.111304] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build/.built_by\n'}
+[0.111349] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/robot_description_publisher.py\n'}
+[0.111393] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/teleop_ik_node.py\n'}
+[0.111440] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/teleop_keyboard.py\n'}
+[0.111485] (assem) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/ur5_kinematics.py\n'}
+[0.111534] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/ament_index/resource_index/package_run_dependencies/assem\n'}
+[0.111580] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/ament_index/resource_index/parent_prefix_path/assem\n'}
+[0.111649] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/environment/ament_prefix_path.sh\n'}
+[0.111694] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/environment/ament_prefix_path.dsv\n'}
+[0.111745] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/environment/path.sh\n'}
+[0.111790] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/environment/path.dsv\n'}
+[0.111833] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/local_setup.bash\n'}
+[0.111879] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/local_setup.sh\n'}
+[0.111925] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/local_setup.zsh\n'}
+[0.111970] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/local_setup.dsv\n'}
+[0.112022] (assem) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/package.dsv\n'}
+[0.112078] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/ament_index/resource_index/packages/assem\n'}
+[0.112124] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/cmake/assemConfig.cmake\n'}
+[0.112169] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/cmake/assemConfig-version.cmake\n'}
+[0.112214] (assem) StdoutLine: {'line': b'-- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/package.xml\n'}
+[0.112263] (assem) CommandEnded: {'returncode': 0}
+[0.143685] (assem) JobEnded: {'identifier': 'assem', 'rc': 0}
+[0.161985] (odometry) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.168917] (odometry) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.199896] (-) TimerEvent: {}
+[0.251127] (odometry) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.259610] (odometry) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.262134] (odometry) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.262274] (odometry) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.262944] (odometry) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.300089] (-) TimerEvent: {}
+[0.363301] (odometry) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.370663] (odometry) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.370823] (odometry) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.371161] (odometry) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.373491] (odometry) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.400230] (-) TimerEvent: {}
+[0.500640] (-) TimerEvent: {}
+[0.542795] (odometry) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[0.600748] (-) TimerEvent: {}
+[0.646689] (odometry) StdoutLine: {'line': b'-- Found tf2: 0.25.24 (/opt/ros/humble/share/tf2/cmake)\n'}
+[0.696962] (odometry) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[0.700904] (-) TimerEvent: {}
+[0.702412] (odometry) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[0.711282] (odometry) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[0.729257] (odometry) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[0.748789] (odometry) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[0.800436] (odometry) StdoutLine: {'line': b'-- Found tf2_ros: 0.25.24 (/opt/ros/humble/share/tf2_ros/cmake)\n'}
+[0.800985] (-) TimerEvent: {}
+[0.880695] (odometry) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[0.883959] (odometry) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[0.901165] (-) TimerEvent: {}
+[0.983071] (odometry) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[1.001289] (-) TimerEvent: {}
+[1.012589] (odometry) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[1.059399] (odometry) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[1.067179] (odometry) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[1.101406] (-) TimerEvent: {}
+[1.153131] (odometry) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[1.153466] (odometry) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[1.201552] (-) TimerEvent: {}
+[1.232204] (odometry) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[1.233781] (odometry) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[1.301708] (-) TimerEvent: {}
+[1.385833] (odometry) StderrLine: {'line': b'\x1b[33mCMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):\n'}
+[1.386153] (odometry) StderrLine: {'line': b'  The package name passed to `find_package_handle_standard_args` (PkgConfig)\n'}
+[1.386255] (odometry) StderrLine: {'line': b'  does not match the name of the calling package (gazebo).  This can lead to\n'}
+[1.386309] (odometry) StderrLine: {'line': b'  problems in calling code that expects `find_package` result variables\n'}
+[1.386445] (odometry) StderrLine: {'line': b'  (e.g., `_FOUND`) to follow a certain pattern.\n'}
+[1.386503] (odometry) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[1.386554] (odometry) StderrLine: {'line': b'  /usr/share/cmake-3.22/Modules/FindPkgConfig.cmake:99 (find_package_handle_standard_args)\n'}
+[1.386601] (odometry) StderrLine: {'line': b'  /usr/lib/x86_64-linux-gnu/cmake/gazebo/gazebo-config.cmake:72 (include)\n'}
+[1.386647] (odometry) StderrLine: {'line': b'  CMakeLists.txt:12 (find_package)\n'}
+[1.386700] (odometry) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-dev to suppress it.\n'}
+[1.386747] (odometry) StderrLine: {'line': b'\x1b[0m\n'}
+[1.386792] (odometry) StdoutLine: {'line': b'-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") \n'}
+[1.388697] (odometry) StdoutLine: {'line': b"-- Checking for module 'bullet>=2.82'\n"}
+[1.401807] (-) TimerEvent: {}
+[1.406285] (odometry) StdoutLine: {'line': b'--   Found bullet, version 3.05\n'}
+[1.501990] (-) TimerEvent: {}
+[1.549616] (odometry) StdoutLine: {'line': b'-- Found fcl: /usr/include (found suitable version "0.7.0", minimum required is "0.5.0") \n'}
+[1.602201] (-) TimerEvent: {}
+[1.615276] (odometry) StdoutLine: {'line': b'-- Found assimp: /usr/include (found version "5.2.0") \n'}
+[1.641614] (odometry) StdoutLine: {'line': b'-- Found DART: /usr/include (Required is at least version "6.6") found components: dart \n'}
+[1.672550] (odometry) StdoutLine: {'line': b'-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found suitable version "1.74.0", minimum required is "1.40.0") found components: thread system filesystem program_options regex iostreams date_time \n'}
+[1.702305] (-) TimerEvent: {}
+[1.704478] (odometry) StdoutLine: {'line': b'-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.12.4") \n'}
+[1.711138] (odometry) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.16.0\n'}
+[1.723384] (odometry) StdoutLine: {'line': b'-- Searching for dependencies of ignition-math6\n'}
+[1.743872] (odometry) StdoutLine: {'line': b'-- Looking for OGRE...\n'}
+[1.744271] (odometry) StdoutLine: {'line': b'-- OGRE_PREFIX_WATCH changed.\n'}
+[1.751246] (odometry) StdoutLine: {'line': b"-- Checking for module 'OGRE'\n"}
+[1.766209] (odometry) StdoutLine: {'line': b'--   Found OGRE, version 1.9.0\n'}
+[1.802552] (-) TimerEvent: {}
+[1.816096] (odometry) StdoutLine: {'line': b'-- Found Ogre Ghadamon (1.9.0)\n'}
+[1.829542] (odometry) StdoutLine: {'line': b'-- Found OGRE: optimized;/usr/lib/x86_64-linux-gnu/libOgreMain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreMain.so\n'}
+[1.839186] (odometry) StdoutLine: {'line': b'-- Looking for OGRE_Paging...\n'}
+[1.854213] (odometry) StdoutLine: {'line': b'-- Found OGRE_Paging: optimized;/usr/lib/x86_64-linux-gnu/libOgrePaging.so;debug;/usr/lib/x86_64-linux-gnu/libOgrePaging.so\n'}
+[1.854531] (odometry) StdoutLine: {'line': b'-- Looking for OGRE_Terrain...\n'}
+[1.866243] (odometry) StdoutLine: {'line': b'-- Found OGRE_Terrain: optimized;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so;debug;/usr/lib/x86_64-linux-gnu/libOgreTerrain.so\n'}
+[1.866392] (odometry) StdoutLine: {'line': b'-- Looking for OGRE_Property...\n'}
+[1.877473] (odometry) StdoutLine: {'line': b'-- Found OGRE_Property: optimized;/usr/lib/x86_64-linux-gnu/libOgreProperty.so;debug;/usr/lib/x86_64-linux-gnu/libOgreProperty.so\n'}
+[1.877669] (odometry) StdoutLine: {'line': b'-- Looking for OGRE_RTShaderSystem...\n'}
+[1.890588] (odometry) StdoutLine: {'line': b'-- Found OGRE_RTShaderSystem: optimized;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so;debug;/usr/lib/x86_64-linux-gnu/libOgreRTShaderSystem.so\n'}
+[1.892977] (odometry) StdoutLine: {'line': b'-- Looking for OGRE_Volume...\n'}
+[1.897425] (odometry) StdoutLine: {'line': b'-- Found OGRE_Volume: optimized;/usr/lib/x86_64-linux-gnu/libOgreVolume.so;debug;/usr/lib/x86_64-linux-gnu/libOgreVolume.so\n'}
+[1.897568] (odometry) StdoutLine: {'line': b'-- Looking for OGRE_Overlay...\n'}
+[1.902935] (-) TimerEvent: {}
+[1.912838] (odometry) StdoutLine: {'line': b'-- Found OGRE_Overlay: optimized;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so;debug;/usr/lib/x86_64-linux-gnu/libOgreOverlay.so\n'}
+[2.003040] (-) TimerEvent: {}
+[2.098978] (odometry) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.16.0\n'}
+[2.101643] (odometry) StdoutLine: {'line': b'-- Looking for ignition-transport8 -- found version 8.2.1\n'}
+[2.102401] (odometry) StdoutLine: {'line': b'-- Searching for dependencies of ignition-transport8\n'}
+[2.103134] (-) TimerEvent: {}
+[2.118425] (odometry) StdoutLine: {'line': b'-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found suitable version "3.12.4", minimum required is "3") \n'}
+[2.129259] (odometry) StdoutLine: {'line': b'-- Config-file not installed for ZeroMQ -- checking for pkg-config\n'}
+[2.134322] (odometry) StdoutLine: {'line': b"-- Checking for module 'libzmq >= 4'\n"}
+[2.153463] (odometry) StdoutLine: {'line': b'--   Found libzmq , version 4.3.4\n'}
+[2.198747] (odometry) StdoutLine: {'line': b'-- Found ZeroMQ: TRUE (Required is at least version "4") \n'}
+[2.203318] (-) TimerEvent: {}
+[2.205529] (odometry) StdoutLine: {'line': b"-- Checking for module 'uuid'\n"}
+[2.222258] (odometry) StdoutLine: {'line': b'--   Found uuid, version 2.37.2\n'}
+[2.266621] (odometry) StdoutLine: {'line': b'-- Found UUID: TRUE  \n'}
+[2.269763] (odometry) StdoutLine: {'line': b'-- Looking for ignition-msgs5 -- found version 5.8.1\n'}
+[2.270281] (odometry) StdoutLine: {'line': b'-- Searching for dependencies of ignition-msgs5\n'}
+[2.290954] (odometry) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.16.0\n'}
+[2.296409] (odometry) StdoutLine: {'line': b"-- Checking for module 'tinyxml2'\n"}
+[2.303864] (-) TimerEvent: {}
+[2.312769] (odometry) StdoutLine: {'line': b'--   Found tinyxml2, version 9.0.0\n'}
+[2.358230] (odometry) StdoutLine: {'line': b'-- Looking for ignition-msgs5 -- found version 5.8.1\n'}
+[2.360307] (odometry) StdoutLine: {'line': b'-- Looking for ignition-common3 -- found version 3.14.0\n'}
+[2.360662] (odometry) StdoutLine: {'line': b'-- Searching for dependencies of ignition-common3\n'}
+[2.361107] (odometry) StdoutLine: {'line': b'-- Looking for dlfcn.h - found\n'}
+[2.362942] (odometry) StdoutLine: {'line': b'-- Looking for libdl - found\n'}
+[2.363990] (odometry) StdoutLine: {'line': b'-- Found DL: TRUE  \n'}
+[2.378811] (odometry) StdoutLine: {'line': b'-- Found tinyobjloader: /usr/lib/x86_64-linux-gnu/cmake/tinyobjloader/tinyobjloader-config.cmake (found version "2.0.0") \n'}
+[2.379898] (odometry) StdoutLine: {'line': b'-- Searching for <ignition-common3> component [graphics]\n'}
+[2.382357] (odometry) StdoutLine: {'line': b'-- Looking for ignition-common3-graphics -- found version 3.14.0\n'}
+[2.382736] (odometry) StdoutLine: {'line': b'-- Searching for dependencies of ignition-common3-graphics\n'}
+[2.382933] (odometry) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.16.0\n'}
+[2.388372] (odometry) StdoutLine: {'line': b'-- Looking for ignition-fuel_tools4 -- found version 4.4.0\n'}
+[2.388512] (odometry) StdoutLine: {'line': b'-- Searching for dependencies of ignition-fuel_tools4\n'}
+[2.404043] (-) TimerEvent: {}
+[2.481255] (odometry) StdoutLine: {'line': b'-- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "7.81.0")  \n'}
+[2.492409] (odometry) StdoutLine: {'line': b"-- Checking for module 'jsoncpp'\n"}
+[2.504181] (-) TimerEvent: {}
+[2.507469] (odometry) StdoutLine: {'line': b'--   Found jsoncpp, version 1.9.5\n'}
+[2.552350] (odometry) StdoutLine: {'line': b'-- Found JSONCPP: TRUE  \n'}
+[2.558072] (odometry) StdoutLine: {'line': b"-- Checking for module 'libzip'\n"}
+[2.574720] (odometry) StdoutLine: {'line': b'--   Found libzip, version 1.7.3\n'}
+[2.604369] (-) TimerEvent: {}
+[2.620595] (odometry) StdoutLine: {'line': b'-- Found ZIP: TRUE  \n'}
+[2.620931] (odometry) StdoutLine: {'line': b'-- Looking for ignition-common3 -- found version 3.14.0\n'}
+[2.621519] (odometry) StdoutLine: {'line': b'-- Looking for ignition-math6 -- found version 6.16.0\n'}
+[2.622101] (odometry) StdoutLine: {'line': b'-- Looking for ignition-msgs5 -- found version 5.8.1\n'}
+[2.629465] (odometry) StdoutLine: {'line': b'-- Found gazebo_ros: 3.9.0 (/opt/ros/humble/share/gazebo_ros/cmake)\n'}
+[2.635846] (odometry) StdoutLine: {'line': b'-- Gazebo version: 11.10\n'}
+[2.636142] (odometry) StdoutLine: {'line': b"-- Checking for module 'tbb'\n"}
+[2.653139] (odometry) StdoutLine: {'line': b'--   Found tbb, version 2021.5.0\n'}
+[2.700773] (odometry) StdoutLine: {'line': b'-- Found nav_msgs: 4.9.2 (/opt/ros/humble/share/nav_msgs/cmake)\n'}
+[2.704454] (-) TimerEvent: {}
+[2.731962] (odometry) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)\n'}
+[2.804555] (-) TimerEvent: {}
+[2.833174] (odometry) StdoutLine: {'line': b"-- Added test 'copyright' to check source files copyright and LICENSE\n"}
+[2.833876] (odometry) StdoutLine: {'line': b"-- Added test 'cppcheck' to perform static code analysis on C / C++ code\n"}
+[2.834268] (odometry) StdoutLine: {'line': b'-- Configured cppcheck include dirs: /home/rylandf/ENPM662/662_Project2/proj2_ws/src/odometry/include\n'}
+[2.834375] (odometry) StdoutLine: {'line': b'-- Configured cppcheck exclude dirs and/or files: \n'}
+[2.835071] (odometry) StdoutLine: {'line': b"-- Added test 'cpplint' to check C / C++ code against the Google style\n"}
+[2.835279] (odometry) StdoutLine: {'line': b'-- Configured cpplint exclude dirs and/or files: \n'}
+[2.836064] (odometry) StdoutLine: {'line': b"-- Added test 'lint_cmake' to check CMake code style\n"}
+[2.837123] (odometry) StdoutLine: {'line': b"-- Added test 'uncrustify' to check C / C++ code style\n"}
+[2.837477] (odometry) StdoutLine: {'line': b'-- Configured uncrustify additional arguments: \n'}
+[2.837811] (odometry) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[2.839248] (odometry) StdoutLine: {'line': b'-- Configuring done\n'}
+[2.862582] (odometry) StdoutLine: {'line': b'-- Generating done\n'}
+[2.870068] (odometry) StdoutLine: {'line': b'-- Build files have been written to: /home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry\n'}
+[2.894450] (odometry) CommandEnded: {'returncode': 0}
+[2.895029] (odometry) JobProgress: {'identifier': 'odometry', 'progress': 'build'}
+[2.896155] (odometry) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry', '--', '-j8', '-l8'], 'cwd': '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'rylandf'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/rylandf'), ('OLDPWD', '/home/rylandf/ENPM662/662_Project2'), ('DESKTOP_SESSION', 'ubuntu'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('SYSTEMD_EXEC_PID', '2548'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLCON_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'rylandf'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'rylandf'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/ryland-desktop:@/tmp/.ICE-unix/1961,unix/ryland-desktop:/tmp/.ICE-unix/1961'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/09b2fb5a_7b8b_46c5_8bac_62889c14b556'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.93'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry'), ('TURTLEBOT3_MODEL', 'burger'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble')]), 'shell': False}
+[2.904789] (-) TimerEvent: {}
+[2.951997] (odometry) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/odometry_plugin.dir/src/odometry_plugin.cpp.o\x1b[0m\n'}
+[3.004856] (-) TimerEvent: {}
+[3.105324] (-) TimerEvent: {}
+[3.205895] (-) TimerEvent: {}
+[3.306492] (-) TimerEvent: {}
+[3.407074] (-) TimerEvent: {}
+[3.507914] (-) TimerEvent: {}
+[3.608472] (-) TimerEvent: {}
+[3.708967] (-) TimerEvent: {}
+[3.809399] (-) TimerEvent: {}
+[3.909648] (-) TimerEvent: {}
+[4.009887] (-) TimerEvent: {}
+[4.110106] (-) TimerEvent: {}
+[4.210446] (-) TimerEvent: {}
+[4.310757] (-) TimerEvent: {}
+[4.411040] (-) TimerEvent: {}
+[4.511492] (-) TimerEvent: {}
+[4.611790] (-) TimerEvent: {}
+[4.712064] (-) TimerEvent: {}
+[4.812345] (-) TimerEvent: {}
+[4.912681] (-) TimerEvent: {}
+[5.012932] (-) TimerEvent: {}
+[5.113201] (-) TimerEvent: {}
+[5.214183] (-) TimerEvent: {}
+[5.314658] (-) TimerEvent: {}
+[5.414912] (-) TimerEvent: {}
+[5.515383] (-) TimerEvent: {}
+[5.615688] (-) TimerEvent: {}
+[5.716173] (-) TimerEvent: {}
+[5.816645] (-) TimerEvent: {}
+[5.917628] (-) TimerEvent: {}
+[6.018358] (-) TimerEvent: {}
+[6.118728] (-) TimerEvent: {}
+[6.219293] (-) TimerEvent: {}
+[6.319693] (-) TimerEvent: {}
+[6.423465] (-) TimerEvent: {}
+[6.523811] (-) TimerEvent: {}
+[6.624423] (-) TimerEvent: {}
+[6.724778] (-) TimerEvent: {}
+[6.825127] (-) TimerEvent: {}
+[6.925718] (-) TimerEvent: {}
+[7.025988] (-) TimerEvent: {}
+[7.126324] (-) TimerEvent: {}
+[7.226724] (-) TimerEvent: {}
+[7.326960] (-) TimerEvent: {}
+[7.427307] (-) TimerEvent: {}
+[7.527787] (-) TimerEvent: {}
+[7.628195] (-) TimerEvent: {}
+[7.728771] (-) TimerEvent: {}
+[7.829124] (-) TimerEvent: {}
+[7.929501] (-) TimerEvent: {}
+[8.029793] (-) TimerEvent: {}
+[8.130266] (-) TimerEvent: {}
+[8.230697] (-) TimerEvent: {}
+[8.331066] (-) TimerEvent: {}
+[8.431498] (-) TimerEvent: {}
+[8.531855] (-) TimerEvent: {}
+[8.632100] (-) TimerEvent: {}
+[8.732395] (-) TimerEvent: {}
+[8.832886] (-) TimerEvent: {}
+[8.933255] (-) TimerEvent: {}
+[9.033661] (-) TimerEvent: {}
+[9.133957] (-) TimerEvent: {}
+[9.234483] (-) TimerEvent: {}
+[9.335000] (-) TimerEvent: {}
+[9.435468] (-) TimerEvent: {}
+[9.535839] (-) TimerEvent: {}
+[9.636242] (-) TimerEvent: {}
+[9.736698] (-) TimerEvent: {}
+[9.837167] (-) TimerEvent: {}
+[9.937488] (-) TimerEvent: {}
+[10.037908] (-) TimerEvent: {}
+[10.138460] (-) TimerEvent: {}
+[10.238924] (-) TimerEvent: {}
+[10.339411] (-) TimerEvent: {}
+[10.439686] (-) TimerEvent: {}
+[10.540025] (-) TimerEvent: {}
+[10.640464] (-) TimerEvent: {}
+[10.741057] (-) TimerEvent: {}
+[10.843894] (-) TimerEvent: {}
+[10.944142] (-) TimerEvent: {}
+[11.044489] (-) TimerEvent: {}
+[11.145289] (-) TimerEvent: {}
+[11.246277] (-) TimerEvent: {}
+[11.346685] (-) TimerEvent: {}
+[11.447079] (-) TimerEvent: {}
+[11.547458] (-) TimerEvent: {}
+[11.648026] (-) TimerEvent: {}
+[11.748835] (-) TimerEvent: {}
+[11.849582] (-) TimerEvent: {}
+[11.949841] (-) TimerEvent: {}
+[12.050095] (-) TimerEvent: {}
+[12.150380] (-) TimerEvent: {}
+[12.250816] (-) TimerEvent: {}
+[12.352057] (-) TimerEvent: {}
+[12.452947] (-) TimerEvent: {}
+[12.553818] (-) TimerEvent: {}
+[12.654497] (-) TimerEvent: {}
+[12.756027] (-) TimerEvent: {}
+[12.856359] (-) TimerEvent: {}
+[12.956653] (-) TimerEvent: {}
+[13.057214] (-) TimerEvent: {}
+[13.157996] (-) TimerEvent: {}
+[13.260152] (-) TimerEvent: {}
+[13.360525] (-) TimerEvent: {}
+[13.460964] (-) TimerEvent: {}
+[13.561411] (-) TimerEvent: {}
+[13.661878] (-) TimerEvent: {}
+[13.762684] (-) TimerEvent: {}
+[13.863182] (-) TimerEvent: {}
+[13.963668] (-) TimerEvent: {}
+[14.064044] (-) TimerEvent: {}
+[14.164314] (-) TimerEvent: {}
+[14.264577] (-) TimerEvent: {}
+[14.364876] (-) TimerEvent: {}
+[14.465142] (-) TimerEvent: {}
+[14.565400] (-) TimerEvent: {}
+[14.665680] (-) TimerEvent: {}
+[14.766020] (-) TimerEvent: {}
+[14.866510] (-) TimerEvent: {}
+[14.966767] (-) TimerEvent: {}
+[15.067371] (-) TimerEvent: {}
+[15.167886] (-) TimerEvent: {}
+[15.268544] (-) TimerEvent: {}
+[15.368973] (-) TimerEvent: {}
+[15.469548] (-) TimerEvent: {}
+[15.569825] (-) TimerEvent: {}
+[15.670136] (-) TimerEvent: {}
+[15.770755] (-) TimerEvent: {}
+[15.871205] (-) TimerEvent: {}
+[15.971802] (-) TimerEvent: {}
+[16.072240] (-) TimerEvent: {}
+[16.172520] (-) TimerEvent: {}
+[16.272910] (-) TimerEvent: {}
+[16.374254] (-) TimerEvent: {}
+[16.474629] (-) TimerEvent: {}
+[16.577868] (-) TimerEvent: {}
+[16.678257] (-) TimerEvent: {}
+[16.778555] (-) TimerEvent: {}
+[16.880080] (-) TimerEvent: {}
+[16.981114] (-) TimerEvent: {}
+[17.081506] (-) TimerEvent: {}
+[17.182626] (-) TimerEvent: {}
+[17.283281] (-) TimerEvent: {}
+[17.383567] (-) TimerEvent: {}
+[17.484124] (-) TimerEvent: {}
+[17.585526] (-) TimerEvent: {}
+[17.685825] (-) TimerEvent: {}
+[17.786141] (-) TimerEvent: {}
+[17.886523] (-) TimerEvent: {}
+[17.987097] (-) TimerEvent: {}
+[18.087582] (-) TimerEvent: {}
+[18.187922] (-) TimerEvent: {}
+[18.288331] (-) TimerEvent: {}
+[18.388759] (-) TimerEvent: {}
+[18.489065] (-) TimerEvent: {}
+[18.589359] (-) TimerEvent: {}
+[18.689865] (-) TimerEvent: {}
+[18.790772] (-) TimerEvent: {}
+[18.891211] (-) TimerEvent: {}
+[18.991740] (-) TimerEvent: {}
+[19.092249] (-) TimerEvent: {}
+[19.192511] (-) TimerEvent: {}
+[19.292876] (-) TimerEvent: {}
+[19.393346] (-) TimerEvent: {}
+[19.493587] (-) TimerEvent: {}
+[19.593896] (-) TimerEvent: {}
+[19.694385] (-) TimerEvent: {}
+[19.794636] (-) TimerEvent: {}
+[19.895073] (-) TimerEvent: {}
+[19.995709] (-) TimerEvent: {}
+[20.096360] (-) TimerEvent: {}
+[20.197053] (-) TimerEvent: {}
+[20.297325] (-) TimerEvent: {}
+[20.397576] (-) TimerEvent: {}
+[20.497946] (-) TimerEvent: {}
+[20.598658] (-) TimerEvent: {}
+[20.699019] (-) TimerEvent: {}
+[20.799323] (-) TimerEvent: {}
+[20.899592] (-) TimerEvent: {}
+[20.999883] (-) TimerEvent: {}
+[21.100199] (-) TimerEvent: {}
+[21.200596] (-) TimerEvent: {}
+[21.304184] (-) TimerEvent: {}
+[21.404545] (-) TimerEvent: {}
+[21.504899] (-) TimerEvent: {}
+[21.605896] (-) TimerEvent: {}
+[21.706631] (-) TimerEvent: {}
+[21.807024] (-) TimerEvent: {}
+[21.907420] (-) TimerEvent: {}
+[22.007888] (-) TimerEvent: {}
+[22.076746] (odometry) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking CXX shared library libodometry_plugin.so\x1b[0m\n'}
+[22.108022] (-) TimerEvent: {}
+[22.208795] (-) TimerEvent: {}
+[22.309342] (-) TimerEvent: {}
+[22.409953] (-) TimerEvent: {}
+[22.510350] (-) TimerEvent: {}
+[22.610921] (-) TimerEvent: {}
+[22.711653] (-) TimerEvent: {}
+[22.812156] (-) TimerEvent: {}
+[22.912696] (-) TimerEvent: {}
+[23.013395] (-) TimerEvent: {}
+[23.113797] (-) TimerEvent: {}
+[23.134323] (odometry) StdoutLine: {'line': b'[100%] Built target odometry_plugin\n'}
+[23.148892] (odometry) CommandEnded: {'returncode': 0}
+[23.149370] (odometry) JobProgress: {'identifier': 'odometry', 'progress': 'install'}
+[23.149783] (odometry) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry'], 'cwd': '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'rylandf'), ('XDG_SESSION_TYPE', 'x11'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib'), ('HOME', '/home/rylandf'), ('OLDPWD', '/home/rylandf/ENPM662/662_Project2'), ('DESKTOP_SESSION', 'ubuntu'), ('ROS_PYTHON_VERSION', '3'), ('GNOME_SHELL_SESSION_MODE', 'ubuntu'), ('GTK_MODULES', 'gail:atk-bridge'), ('SYSTEMD_EXEC_PID', '2548'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('COLORTERM', 'truecolor'), ('COLCON_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install'), ('ROS_DISTRO', 'humble'), ('GTK_IM_MODULE', 'ibus'), ('LOGNAME', 'rylandf'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('USERNAME', 'rylandf'), ('TERM', 'xterm-256color'), ('GNOME_DESKTOP_SESSION_ID', 'this-is-deprecated'), ('ROS_LOCALHOST_ONLY', '0'), ('WINDOWPATH', '2'), ('PATH', '/opt/ros/humble/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin'), ('SESSION_MANAGER', 'local/ryland-desktop:@/tmp/.ICE-unix/1961,unix/ryland-desktop:/tmp/.ICE-unix/1961'), ('XDG_MENU_PREFIX', 'gnome-'), ('GNOME_TERMINAL_SCREEN', '/org/gnome/Terminal/screen/09b2fb5a_7b8b_46c5_8bac_62889c14b556'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', ':0'), ('LANG', 'en_US.UTF-8'), ('XDG_CURRENT_DESKTOP', 'ubuntu:GNOME'), ('XMODIFIERS', '@im=ibus'), ('XDG_SESSION_DESKTOP', 'ubuntu'), ('XAUTHORITY', '/run/user/1000/gdm/Xauthority'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('GNOME_TERMINAL_SERVICE', ':1.93'), ('SSH_AGENT_LAUNCHER', 'gnome-keyring'), ('SSH_AUTH_SOCK', '/run/user/1000/keyring/ssh'), ('AMENT_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble'), ('SHELL', '/bin/bash'), ('QT_ACCESSIBILITY', '1'), ('GDMSESSION', 'ubuntu'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('GPG_AGENT_INFO', '/run/user/1000/gnupg/S.gpg-agent:0:1'), ('QT_IM_MODULE', 'ibus'), ('PWD', '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/odometry'), ('TURTLEBOT3_MODEL', 'burger'), ('XDG_CONFIG_DIRS', '/etc/xdg/xdg-ubuntu:/etc/xdg'), ('XDG_DATA_DIRS', '/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('COLCON', '1'), ('VTE_VERSION', '6800'), ('CMAKE_PREFIX_PATH', '/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem:/opt/ros/humble')]), 'shell': False}
+[23.161377] (odometry) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[23.161702] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/include\n'}
+[23.161781] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/include/odometry\n'}
+[23.161878] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/include/odometry/odometry_plugin.hpp\n'}
+[23.161949] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry//src\n'}
+[23.162001] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry//src/odometry_plugin.cpp\n'}
+[23.162118] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/environment/library_path.sh\n'}
+[23.162187] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/environment/library_path.dsv\n'}
+[23.162256] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/lib/libodometry_plugin.so\n'}
+[23.165641] (odometry) StdoutLine: {'line': b'-- Set runtime path of "/home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/lib/libodometry_plugin.so" to ""\n'}
+[23.165779] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/ament_index/resource_index/package_run_dependencies/odometry\n'}
+[23.165851] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/ament_index/resource_index/parent_prefix_path/odometry\n'}
+[23.165932] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/environment/ament_prefix_path.sh\n'}
+[23.165982] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/environment/ament_prefix_path.dsv\n'}
+[23.166046] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/environment/path.sh\n'}
+[23.166135] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/environment/path.dsv\n'}
+[23.166196] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/local_setup.bash\n'}
+[23.166263] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/local_setup.sh\n'}
+[23.166346] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/local_setup.zsh\n'}
+[23.166420] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/local_setup.dsv\n'}
+[23.166488] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/package.dsv\n'}
+[23.166594] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/ament_index/resource_index/packages/odometry\n'}
+[23.166690] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[23.166754] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/cmake/odometryConfig.cmake\n'}
+[23.166817] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/cmake/odometryConfig-version.cmake\n'}
+[23.166884] (odometry) StdoutLine: {'line': b'-- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/odometry/share/odometry/package.xml\n'}
+[23.169475] (odometry) CommandEnded: {'returncode': 0}
+[23.191286] (odometry) JobEnded: {'identifier': 'odometry', 'rc': 0}
+[23.191890] (-) EventReactorShutdown: {}
