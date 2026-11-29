@@ -12,7 +12,7 @@ dh_table = [
     (-0.39225, 0.01855, 0),
     (0, 0.10915, sp.pi/2),
     (0, 0.09465, -sp.pi/2),
-    (0, 0.0823, 0),
+    (0, 0.0823, 0)
 ]
 
 # funtion for transformation matrix for each joint
@@ -41,7 +41,7 @@ T06 = sp.simplify(T05 * T56)
 print("final transformation matrix T06:")
 sp.pprint(T06.evalf(5))
 
-tool_position = T06[0:3, 3]
+tool_position = T06[0:3, 3] # WANT ORIENTATION AS WELL
 
 T00 = sp.diag(1, 1, 1, 1) 
 previous = [T00, T01, T02, T03, T04, T05]
@@ -80,8 +80,8 @@ for i in range(200):
     p_current = T_current[0:3, 3]
     p_e = p_goal - p_current
 
-    x_current = T_current[0:3, 0:3]
-    x_goal = T_goal[0:3, 0:3]
+    x_current = T_current[0:3, 0]
+    x_goal = T_goal[0:3, 0]
 
     y_current = T_current[0:3, 1]
     y_goal = T_goal[0:3, 1]
@@ -101,7 +101,7 @@ for i in range(200):
     # now solve for xdot = J * qdot
     x_dot = e
     J_current = np.array(J_np(thetas), dtype=float)
-    q_dot = np.linalg.solve(J_current, x_dot)
+    q_dot = np.linalg.pinv(J_current) @ x_dot
 
     # update thetas
     thetas = thetas + q_dot * 0.1  # step size
