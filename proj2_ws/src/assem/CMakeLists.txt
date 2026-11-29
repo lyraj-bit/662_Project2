@@ -30,10 +30,12 @@ install(DIRECTORY
   materials
   DESTINATION share/${PROJECT_NAME}/
   )
-install(
-  DIRECTORY include/assem
-  DESTINATION include
-  )
+
+# install(
+#   DIRECTORY include/assem
+#   DESTINATION include
+#   )
+
 install(
   PROGRAMS
   launch/robot_description_publisher.py

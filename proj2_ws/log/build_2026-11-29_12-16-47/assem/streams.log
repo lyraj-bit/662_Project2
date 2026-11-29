@@ -1,0 +1,139 @@
+[0.007s] Invoking command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem -DCMAKE_INSTALL_PREFIX=/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem
+[0.044s] -- The C compiler identification is GNU 11.4.0
+[0.083s] -- The CXX compiler identification is GNU 11.4.0
+[0.088s] -- Detecting C compiler ABI info
+[0.135s] -- Detecting C compiler ABI info - done
+[0.141s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.141s] -- Detecting C compile features
+[0.142s] -- Detecting C compile features - done
+[0.144s] -- Detecting CXX compiler ABI info
+[0.195s] -- Detecting CXX compiler ABI info - done
+[0.201s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.201s] -- Detecting CXX compile features
+[0.202s] -- Detecting CXX compile features - done
+[0.203s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.306s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.368s] -- Found robot_state_publisher: 3.0.3 (/opt/ros/humble/share/robot_state_publisher/cmake)
+[0.393s] -- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.397s] -- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.403s] -- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.412s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.423s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.464s] -- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+[0.465s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[0.465s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[0.495s] -- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.497s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.552s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[0.571s] -- Found FastRTPS: /opt/ros/humble/include  
+[0.599s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.605s] -- Looking for pthread.h
+[0.652s] -- Looking for pthread.h - found
+[0.652s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[0.699s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[0.699s] -- Found Threads: TRUE  
+[0.846s] -- Found xacro: 2.1.1 (/opt/ros/humble/share/xacro/cmake)
+[0.847s] -- Found ros2_control: 2.54.3 (/opt/ros/humble/share/ros2_control/cmake)
+[0.848s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.907s] -- Added test 'flake8' to check Python code syntax and style conventions
+[0.907s] -- Added test 'lint_cmake' to check CMake code style
+[0.908s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[0.911s] -- Added test 'xmllint' to check XML markup files
+[0.912s] -- Configuring done
+[0.915s] -- Generating done
+[0.917s] -- Build files have been written to: /home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem
+[0.924s] Invoked command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem -DCMAKE_INSTALL_PREFIX=/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem
+[0.926s] Invoking command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem -- -j8 -l8
+[0.952s] Invoked command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem -- -j8 -l8
+[0.959s] Invoking command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem
+[0.963s] -- Install configuration: ""
+[0.963s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf
+[0.963s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.csv
+[0.964s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf.xacro
+[0.964s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes
+[0.964s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_three_link.STL
+[0.964s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/end_effector_link.STL
+[0.964s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_six_link.STL
+[0.964s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/pen_link.STL
+[0.964s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_four_link.STL
+[0.965s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_two_link.STL
+[0.965s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_one_link.STL
+[0.966s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_five_link.STL
+[0.966s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/camera_link.STL
+[0.966s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/base_link.STL
+[0.966s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch
+[0.966s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/teleop.launch.py
+[0.966s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/spawn_robot_ros2.launch.py
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/debug.launch.py
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/robot_description_publisher.py
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch.py
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch.py
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/model.config
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/empty_world.world
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/joint_names_assem.yaml
+[0.967s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/control.yaml
+[0.967s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf
+[0.967s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.csv
+[0.967s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf.xacro
+[0.967s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_three_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/end_effector_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_six_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/pen_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_four_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_two_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_one_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_five_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/camera_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/base_link.STL
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/teleop.launch.py
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/spawn_robot_ros2.launch.py
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/debug.launch.py
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/robot_description_publisher.py
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/gazebo.launch.py
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//launch/display.launch.py
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/model.config
+[0.968s] -- Up-to-date: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/empty_world.world
+[0.968s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials
+[0.969s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log
+[0.969s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/latest_build
+[0.969s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/COLCON_IGNORE
+[0.969s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/build_2026-11-28_22-04-38
+[0.969s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/build_2026-11-28_22-04-38/events.log
+[1.002s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/build_2026-11-28_22-04-38/logger_all.log
+[1.002s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/log/latest
+[1.003s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/textures
+[1.003s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/textures/Square_-_black_simple.png
+[1.003s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install
+[1.003s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.sh
+[1.003s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.ps1
+[1.004s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/COLCON_IGNORE
+[1.004s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.zsh
+[1.004s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/_local_setup_util_sh.py
+[1.004s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.zsh
+[1.004s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.bash
+[1.005s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/setup.sh
+[1.005s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/_local_setup_util_ps1.py
+[1.005s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.ps1
+[1.006s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/.colcon_install_layout
+[1.006s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/install/local_setup.bash
+[1.006s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/scripts
+[1.006s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/scripts/square_canvas.material
+[1.007s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build
+[1.007s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build/COLCON_IGNORE
+[1.007s] -- Installing: /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build/.built_by
+[1.007s] [31mCMake Error at cmake_install.cmake:66 (file):
+[1.007s]   file INSTALL cannot find
+[1.007s]   "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/include/assem": No
+[1.007s]   such file or directory.
+[1.007s] 
+[1.007s] [0m
+[1.009s] Invoked command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem

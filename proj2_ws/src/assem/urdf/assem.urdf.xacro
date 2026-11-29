@@ -1,20 +1,23 @@
 <?xml version="1.0"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version:1.6.0-4-g7f85cfe  Build Version:1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot
   name="assem" xmlns:xacro="http://ros.org/wiki/xacro">
   <link name="dummy_link"></link>
   <link name="base_link">
     <inertial>
       <origin
-        xyz="0.0 0.0 0.0"
-        rpy="0.0 0.0 0.0" />
+        xyz="-5.69107123694525E-17 -5.87104130310964E-18 0.0161755245070366"
+        rpy="0 0 0" />
       <mass
         value="0.486712645025763" />
       <inertia
         ixx="0.000679922175362875"
-        ixy="1.15970738161607E-35"
-        ixz="-3.11057083220699E-21"
+        ixy="-7.70371977754894E-34"
+        ixz="-1.41585109297912E-18"
         iyy="0.000679922175362875"
-        iyz="-1.70049893727218E-19"
+        iyz="1.70049893727223E-19"
         izz="0.00108632894833491" />
     </inertial>
     <visual>
@@ -54,17 +57,17 @@
   <link name="joint_one_link">
     <inertial>
       <origin
-        xyz="0 0 0"
+        xyz="-4.18550750554439E-08 0.00173578862840022 0.0119948513323256"
         rpy="0 0 0" />
       <mass
-        value="2.0256524933051" />
+        value="2.02565839756992" />
       <inertia
-        ixx="0.00341071916505292"
-        ixy="1.80024289274418E-09"
-        ixz="-1.42580014559236E-09"
-        iyy="0.00378415445649161"
-        iyz="-0.000370758874630508"
-        izz="0.00314676279646382" />
+        ixx="0.00341071400680346"
+        ixy="1.25863353016756E-09"
+        ixz="-1.13687538389482E-09"
+        iyy="0.00378416448935805"
+        iyz="-0.000370757198857206"
+        izz="0.00314677676798083" />
     </inertial>
     <visual>
       <origin
@@ -93,7 +96,7 @@
   <joint name="joint_one"
     type="continuous">
     <origin
-      xyz="-0.00297999963941647 0.00312361003960058 0.0962191341602881"
+      xyz="0 0 0.09982429790138"
       rpy="1.5707963267949 0 0" />
     <parent
       link="base_link" />
@@ -105,17 +108,17 @@
   <link name="joint_two_link">
     <inertial>
       <origin
-        xyz="0 0 0"
+        xyz="0.21579178299875 -0.00188318636056489 0.145840052434715"
         rpy="0 0 0" />
       <mass
-        value="5.8809508288458" />
+        value="5.88095570361988" />
       <inertia
-        ixx="0.0240188833435162"
-        ixy="6.03347966206258E-11"
-        ixz="5.76481494918984E-11"
-        iyy="0.0232720395623832"
-        iyz="6.628452510829E-09"
-        izz="0.0081024566104132" />
+        ixx="0.00810367512791763"
+        ixy="0.000132369768466128"
+        ixz="-4.39083275230283E-20"
+        iyy="0.0232708698648329"
+        iyz="-9.98761376448805E-19"
+        izz="0.024018925538167" />
     </inertial>
     <visual>
       <origin
@@ -144,29 +147,29 @@
   <joint name="shoulder_joint"
     type="continuous">
     <origin
-      xyz="-0.00341945677469916 0.00624042456747957 0.136722028385126"
-      rpy="0 -1.5707963267949 0" />
+      xyz="0.00376637272112929 0.431583565997498 0"
+      rpy="0 0 -1.5707963267949" />
     <parent
       link="joint_one_link" />
     <child
       link="joint_two_link" />
     <axis
-      xyz="1 0 0" />
+      xyz="0 0 1" />
   </joint>
   <link name="joint_three_link">
     <inertial>
       <origin
-        xyz="0.00478254462015049 -9.7529438969346E-09 0.135785581893627"
+        xyz="0.210261265793625 -1.23577790257789E-08 0.0217128168693463"
         rpy="0 0 0" />
       <mass
-        value="2.142467220125" />
+        value="2.61897984481243" />
       <inertia
-        ixx="0.0113124267573415"
-        ixy="5.8842517837443E-09"
-        ixz="0.000147496202600412"
-        iyy="0.0112277650125082"
-        iyz="-5.83021882337038E-09"
-        izz="0.0018198003152978" />
+        ixx="0.00214412000726551"
+        ixy="4.27463891838025E-09"
+        ixz="-0.000105613620188914"
+        iyy="0.0115781551879213"
+        iyz="6.13581410325008E-09"
+        izz="0.0116950963274925" />
     </inertial>
     <visual>
       <origin
@@ -195,29 +198,29 @@
   <joint name="elbow_joint"
     type="continuous">
     <origin
-      xyz="-0.122489126660271 0 0.42728290172633"
+      xyz="-0.3918 0 0"
       rpy="0 0 0" />
     <parent
       link="joint_two_link" />
     <child
       link="joint_three_link" />
     <axis
-      xyz="1 0 0" />
+      xyz="0 0 1" />
   </joint>
   <link name="joint_four_link">
     <inertial>
       <origin
-        xyz="-0.00775530114207523 -5.6294891526143E-08 -0.00112222021417152"
+        xyz="2.41725383559425E-08 -0.0127162359498617 -0.000993378136102674"
         rpy="0 0 0" />
       <mass
-        value="0.547488278502585" />
+        value="0.618509128970296" />
       <inertia
-        ixx="0.00035553260408307"
-        ixy="5.82517831256582E-12"
-        ixz="-4.18896293524221E-05"
-        iyy="0.000385355143957263"
-        iyz="-2.36874923755653E-10"
-        izz="0.000427547334681725" />
+        ixx="0.000420336200070192"
+        ixy="-7.76279585115911E-11"
+        ixz="1.64968209454019E-10"
+        iyy="0.000396711697270136"
+        iyz="-4.18896069105887E-05"
+        izz="0.000462529176972944" />
     </inertial>
     <visual>
       <origin
@@ -230,7 +233,7 @@
       <material
         name="">
         <color
-          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
       </material>
     </visual>
     <collision>
@@ -246,29 +249,29 @@
   <joint name="joint_four"
     type="continuous">
     <origin
-      xyz="0 0 0.391800000000009"
-      rpy="0 -1.57079631189374 -1.57079631189374" />
+      xyz="0 0 0.114320000001503"
+      rpy="1.57079632679489 0 -1.5707963267949" />
     <parent
       link="joint_three_link" />
     <child
       link="joint_four_link" />
     <axis
-      xyz="1 0 0" />
+      xyz="0 1 0" />
   </joint>
   <link name="joint_five_link">
     <inertial>
       <origin
-        xyz="-0.0107799566952528 -2.70826870929497E-08 -0.00104392219251842"
+        xyz="-2.54038362325348E-08 0.0107799468784415 -0.00104397871413806"
         rpy="0 0 0" />
       <mass
-        value="0.58852979516193" />
+        value="0.588530625556104" />
       <inertia
-        ixx="0.000376575096905867"
-        ixy="-7.00324983805644E-11"
-        ixz="-4.18897032627768E-05"
-        iyy="0.000410141800019056"
-        iyz="-2.5844747234322E-10"
-        izz="0.00045233247590151" />
+        ixx="0.00041014145049671"
+        ixy="-7.7627958186779E-11"
+        ixz="-1.64968209111604E-10"
+        iyy="0.00037657791668508"
+        iyz="4.18896069105889E-05"
+        izz="0.000452334427399461" />
     </inertial>
     <visual>
       <origin
@@ -281,7 +284,7 @@
       <material
         name="">
         <color
-          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+          rgba="0.215686274509804 0.780392156862745 1 1" />
       </material>
     </visual>
     <collision>
@@ -297,29 +300,29 @@
   <joint name="joint_five"
     type="continuous">
     <origin
-      xyz="0 0 0.0957700000000003"
-      rpy="1.50271683698135 -1.5707963267949 0" />
+      xyz="0 0 0.0957700000000002"
+      rpy="-1.57079632679489 0 0" />
     <parent
       link="joint_four_link" />
     <child
       link="joint_five_link" />
     <axis
-      xyz="1 0 0" />
+      xyz="0 1 0" />
   </joint>
   <link name="joint_six_link">
     <inertial>
       <origin
-        xyz="-0.0107799882716804 -2.72359520492316E-08 -0.00104395730385598"
+        xyz="9.83790494814979E-10 -0.00209487555228383 0.0233806319109378"
         rpy="0 0 0" />
       <mass
-        value="0.588530163994865" />
+        value="0.204069910649707" />
       <inertia
-        ixx="0.000376577094674883"
-        ixy="1.26866374058275E-10"
-        ixz="-4.18896450874012E-05"
-        iyy="0.000410141586632775"
-        iyz="-1.65621943290755E-10"
-        izz="0.000452333868690207" />
+        ixx="9.88167674635852E-05"
+        ixy="8.9447683812231E-12"
+        ixz="-3.41688917928958E-12"
+        iyy="8.10355497451887E-05"
+        iyz="5.17377182080516E-06"
+        izz="0.000152307997008852" />
     </inertial>
     <visual>
       <origin
@@ -332,7 +335,7 @@
       <material
         name="">
         <color
-          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
       </material>
     </visual>
     <collision>
@@ -348,78 +351,29 @@
   <joint name="joint_six"
     type="continuous">
     <origin
-      xyz="0 0 0.095770000000001"
-      rpy="0.0704553495935381 -1.5707963267949 0" />
+      xyz="0 0 0.0485200000000038"
+      rpy="0 0 0" />
     <parent
       link="joint_five_link" />
     <child
       link="joint_six_link" />
     <axis
-      xyz="-1 0 0" />
-  </joint>
-  <link name="end_effector_link">
-    <inertial>
-      <origin
-        xyz="1.91179316821888E-09 0.00209486071433607 0.0233806206718938"
-        rpy="0 0 0" />
-      <mass
-        value="0.204069852413228" />
-      <inertia
-        ixx="9.88166100708992E-05"
-        ixy="-1.67205538965324E-11"
-        ixz="-8.64279955061815E-12"
-        iyy="8.1035526195625E-05"
-        iyz="-5.17370654510081E-06"
-        izz="0.000152307857193657" />
-    </inertial>
-    <visual>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://assem/meshes/end_effector_link.STL" />
-      </geometry>
-      <material
-        name="">
-        <color
-          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
-      </material>
-    </visual>
-    <collision>
-      <origin
-        xyz="0 0 0"
-        rpy="0 0 0" />
-      <geometry>
-        <mesh
-          filename="package://assem/meshes/end_effector_link.STL" />
-      </geometry>
-    </collision>
-  </link>
-  <joint name="end_effector"
-    type="fixed">
-    <origin
-      xyz="0 0 0.0485199999999996"
-      rpy="0 0 2.12265184833386" />
-    <parent
-      link="joint_six_link" />
-    <child
-      link="end_effector_link" />
+      xyz="0 0 -1" />
   </joint>
   <link name="pen_link">
     <inertial>
       <origin
-        xyz="3.81916720471054E-14 -5.6621374255883E-15 -0.0683108108108136"
+        xyz="0 -4.33680868994202E-19 -0.0683108108108108"
         rpy="0 0 0" />
       <mass
         value="0.00619940950308387" />
       <inertia
         ixx="7.90019666951446E-06"
-        ixy="-6.35274710440725E-22"
-        ixz="-2.1713491079517E-22"
+        ixy="-5.63202793308912E-40"
+        ixz="-1.68825578186574E-22"
         iyy="7.90019666951446E-06"
-        iyz="9.43813078923005E-22"
-        izz="4.90591108784582E-08" />
+        iyz="4.59932346774408E-37"
+        izz="4.90591108784584E-08" />
     </inertial>
     <visual>
       <origin
@@ -448,10 +402,10 @@
   <joint name="pen_joint"
     type="fixed">
     <origin
-      xyz="0 0.0600000000000007 0.133000000000003"
-      rpy="0 0 1.5707963267949" />
+      xyz="0 -0.0600000000000003 0.133"
+      rpy="0 0 -1.5707963267949" />
     <parent
-      link="end_effector_link" />
+      link="joint_six_link" />
     <child
       link="pen_link" />
     <axis
@@ -460,17 +414,17 @@
   <link name="camera_link">
     <inertial>
       <origin
-        xyz="-4.66293670342566E-15 -3.84137166520304E-14 0.00712365519438635"
+        xyz="-4.33680868994202E-19 0 0.0071236551943856"
         rpy="0 0 0" />
       <mass
-        value="0.00197568246820946" />
+        value="0.00197568246820947" />
       <inertia
-        ixx="5.38066608208739E-08"
-        ixy="1.65436122510606E-24"
-        ixz="2.93649117456325E-23"
-        iyy="5.38066608208739E-08"
-        iyz="-2.72969602142499E-23"
-        izz="8.87205703150489E-08" />
+        ixx="5.38066608208742E-08"
+        ixy="-2.29391859911091E-39"
+        ixz="3.49867383245909E-25"
+        iyy="5.38066608208743E-08"
+        iyz="4.20690604322044E-23"
+        izz="8.87205703150493E-08" />
     </inertial>
     <visual>
       <origin
@@ -499,16 +453,16 @@
   <joint name="camera_joint"
     type="fixed">
     <origin
-      xyz="0 0 0.0469381724028085"
-      rpy="0 0 3.14159265358979" />
+      xyz="0 0 0.0469381724028072"
+      rpy="0 0 0" />
     <parent
-      link="end_effector_link" />
+      link="joint_six_link" />
     <child
       link="camera_link" />
     <axis
       xyz="0 0 0" />
   </joint>
-
+  
   
 <ros2_control name="GazeboSystem" type="system">
   <hardware>
