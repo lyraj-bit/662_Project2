@@ -69,7 +69,7 @@ def ik_sol(T0tool, q, target, max_iter=200, step=0.1):
     f_np = sp.lambdify([q], T0tool, 'numpy')
     J_np = sp.lambdify([q], J, 'numpy')
     
-    # target pose 
+    # target pose in joint angles
     T_goal = np.array(f_np(np.radians(target)), dtype = float)
     
     # guess angles to start, and minimize error off of
