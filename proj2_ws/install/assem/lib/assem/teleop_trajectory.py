@@ -16,6 +16,7 @@ import sys
 import select
 import tty
 import termios
+
 import numpy as np
 import time
 
@@ -118,6 +119,8 @@ class KeyboardControlNode(Node):
 
             self.current_joint_positions = np.array(q)
 
+        # print(self.current_joint_positions)
+
     # --------------------------------------------------
     # Start recording
     # --------------------------------------------------
@@ -136,10 +139,10 @@ class KeyboardControlNode(Node):
         # Get current end-effector position using FK
         T_prev, T_current = fk(self.current_joint_positions)
 
-        pose = T_current[:3, 3].copy()
+        print(T_current)
 
-        # Store initial pose
-        self.pose_trajectory.append(pose.tolist())
+        # Store joint angles as pose
+        self.pose_trajectory.append(self.current_joint_positions.copy().tolist()) 
 
         self.last_record_time = time.time()
 
@@ -148,6 +151,8 @@ class KeyboardControlNode(Node):
         print("s: Move backward")
         print("a: Move left")
         print("d: Move right")
+        print("r: Move up") # <-------------------------------------------IMPLEMENT VERTICAL MOTION KEYS
+        print("f: Move down")
         print("o: Pause/resume recording")
         print("q: Finish recording")
 
@@ -168,7 +173,7 @@ class KeyboardControlNode(Node):
 
     # --------------------------------------------------
     # Publish trajectory
-    # --------------------------------------------------
+    # -------------------------------------------------- <-------------------NEED TO CHANGE TO SEND JOINT ANGLES INSTEAD OF CART. COORDS 
 
     def publish_trajectory(self):
 
@@ -249,7 +254,7 @@ class KeyboardControlNode(Node):
             # Only process movement keys
             # ------------------------------------------
 
-            if key not in ['w', 's', 'a', 'd']:
+            if key not in ['w', 's', 'a', 'd', 'r', 'f']:
                 continue
 
             # ------------------------------------------
@@ -271,6 +276,8 @@ class KeyboardControlNode(Node):
 
             pose = T_current[:3, 3].copy()
 
+            print("Current end-effector position: ")
+            print(pose)
             # ------------------------------------------
             # Apply keyboard movement
             # ------------------------------------------
@@ -287,11 +294,17 @@ class KeyboardControlNode(Node):
             elif key == 'a':
                 pose[1] += STEP_SIZE
 
-            # ------------------------------------------
-            # Store new target position
-            # ------------------------------------------
+            elif key == 'r':
+                pose[2] += STEP_SIZE
 
-            self.pose_trajectory.append(pose.tolist())
+            elif key == 'f':
+                pose[2] -= STEP_SIZE
+
+            # ------------------------------------------
+            # Store new target joint state
+            # ------------------------------------------
+            
+            self.pose_trajectory.append(np.asarray(target_joint_angles, dtype=float).copy().tolist())
 
             # ------------------------------------------
             # Calculate IK
@@ -305,6 +318,10 @@ class KeyboardControlNode(Node):
 
             self.publish_joint_positions(target_joint_angles)
 
+            measured_T = fk(self.current_joint_positions)
+            print(measured_T)
+
+            
 
 # ------------------------------------------------------
 # Main

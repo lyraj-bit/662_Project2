@@ -15,12 +15,12 @@ controller_manager:
 position_controller:
     ros__parameters:
         joints:
-            - joint_one
-            - joint_five
-            - joint_four
-            - joint_six
-            - elbow_joint
+            - joint_one            
             - shoulder_joint
+            - elbow_joint
+            - joint_four
+            - joint_five
+            - joint_six
         interface_name: position
         command_interfaces:
             - position
