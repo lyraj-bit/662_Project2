@@ -284,6 +284,7 @@ class KeyboardControlNode(Node):
 
             if key == 'w':
                 pose[0] += STEP_SIZE
+                
 
             elif key == 's':
                 pose[0] -= STEP_SIZE
@@ -301,16 +302,10 @@ class KeyboardControlNode(Node):
                 pose[2] -= STEP_SIZE
 
             # ------------------------------------------
-            # Store new target joint state
-            # ------------------------------------------
-            
-            self.pose_trajectory.append(np.asarray(target_joint_angles, dtype=float).copy().tolist())
-
-            # ------------------------------------------
             # Calculate IK
             # ------------------------------------------
 
-            target_joint_angles, J = ik(pose)
+            target_joint_angles, J = ik(self.current_joint_positions, pose)
 
             # ------------------------------------------
             # Publish joint commands
@@ -318,10 +313,18 @@ class KeyboardControlNode(Node):
 
             self.publish_joint_positions(target_joint_angles)
 
-            measured_T = fk(self.current_joint_positions)
-            print(measured_T)
+            T_prev, measured_T = fk(self.current_joint_positions)
+            print(measured_T[0:3, 0:3], measured_T[0:3, 3])
 
+            # ------------------------------------------
+            # Store new target joint state
+            # ------------------------------------------
             
+            self.pose_trajectory.append(np.asarray(target_joint_angles, dtype=float).copy().tolist())
+
+            print("Target joint angles:")
+            print(target_joint_angles)
+
 
 # ------------------------------------------------------
 # Main

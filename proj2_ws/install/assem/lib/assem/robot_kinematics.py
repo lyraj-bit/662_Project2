@@ -44,63 +44,99 @@ def fk(thetas):
     T0tool = T06 @ T6tool
     
     T00 = np.eye(4)
+
     T_prev = [T00, T01, T02, T03, T04, T05]
 
     return T_prev, T0tool
     
     
-def ik(target, max_iter=200, step=0.1):    
+def ik(thetas, target, max_iter=200, step=0.1):    
+
+    # use current joint angles as initial configuration
+    thetas = np.asarray(thetas, dtype=float).copy()
+
+    # target xyz position
     x_targ, y_targ, z_targ = target
-    T_goal = np.array([[1, 0, 0, x_targ], 
-                        [0, -1, 0, y_targ],
-                        [0, 0, -1, z_targ],
-                        [0, 0, 0, 1]])    
+
+    #orientation constraint
+    z_goal = np.array([0.0, 0.0, -1.0])
+
+    # T_goal = np.array([[1, 0, 0, x_targ], 
+    #                     [0, -1, 0, y_targ],
+    #                     [0, 0, -1, z_targ],
+    #                     [0, 0, 0, 1]])    
     
     # guess angles to start, and minimize error off of
-    guess_thetas = [0, 0, 0, 0, 0, 0]  # in degrees
-    thetas = np.radians(guess_thetas)
+    # guess_thetas = [0, 0, 0, 0, 0, 0]  # in degrees
+    # thetas = np.radians(guess_thetas)
     
+    J = np.zeros((5, 6)) # what?
+
     # loop to solve for joint angles using xdot = J * qdot
     for i in range(max_iter):
+
         T_prev, T_current = fk(thetas)
+
         tool_position = T_current[0:3, 3]
-        
-        J = np.zeros((6, 6))
+
+        J_full = np.zeros((6, 6))
+
         for j in range(6):
+
             z = T_prev[j][0:3, 2]
             O = T_prev[j][0:3, 3]
+
             v = np.cross(z, tool_position - O)
-            J[0:3, j] = v
-            J[3:6, j] = z
-    
-        p_goal = T_goal[0:3, 3]
+
+            J_full[0:3, j] = v
+            J_full[3:6, j] = z
+
+        # position error
+        p_goal = np.array([x_targ, y_targ, z_targ])
         p_current = T_current[0:3, 3]
         p_e = p_goal - p_current
     
-        x_current = T_current[0:3, 0]
-        x_goal = T_goal[0:3, 0]
+        # x_current = T_current[0:3, 0]
+        # x_goal = T_goal[0:3, 0]
     
-        y_current = T_current[0:3, 1]
-        y_goal = T_goal[0:3, 1]
+        # y_current = T_current[0:3, 1]
+        # y_goal = T_goal[0:3, 1]
     
+        # z_current = T_current[0:3, 2]
+        # z_goal = T_goal[0:3, 2]
+    
+        # R_e = 0.5 * (np.cross(x_current, x_goal) + np.cross(y_current, y_goal) + np.cross(z_current, z_goal))
+
+        #orientation error
         z_current = T_current[0:3, 2]
-        z_goal = T_goal[0:3, 2]
+
+        R_e = np.cross(z_current, z_goal)
+
+        # Only constrain the x and y components of orientation
+        orientation_error = R_e[0:2]
+
+        # --------------------------------------------------
+        # Reduced Jacobian (5 x 6)
+        # --------------------------------------------------
+
+        J[0:3, :] = J_full[0:3, :]
+        J[3:5, :] = J_full[3:5, :]
+
     
-        R_e = 0.5 * (np.cross(x_current, x_goal) + np.cross(y_current, y_goal) + np.cross(z_current, z_goal))
-    
-        e = np.array([p_e[0], p_e[1], p_e[2], R_e[0], R_e[1], R_e[2]])
+        e = np.concatenate((p_e, orientation_error))
     
         # check size of error, if small enough, break
-        e_len = np.sqrt(np.sum(e**2))
+        e_len = np.linalg.norm(e)
+
         if e_len < 1e-3:
             break
     
         # now solve for xdot = J * qdot
-        x_dot = e
-        theta_dot = np.linalg.pinv(J) @ x_dot
+        # x_dot = e
+        theta_dot = np.linalg.pinv(J) @ e
     
         # update thetas
-        thetas = thetas + step * theta_dot
+        thetas += step * theta_dot
     
     # keep angles between -180 and 180
     thetas = (thetas + np.pi) % (2 * np.pi) - np.pi
