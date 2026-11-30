@@ -49,7 +49,7 @@ sp.pprint(T0tool.evalf(5))
 
 
 
-def ik_sol(T0tool, q, target, max_iter=200, step=0.1):
+def ik_sol(T0tool, q, target, max_iter=200, step=0.1): # target = [x, y, z]
     tool_position = T0tool[0:3, 3] # WANT ORIENTATION AS WELL
     
     T00 = sp.diag(1, 1, 1, 1) 
@@ -70,7 +70,11 @@ def ik_sol(T0tool, q, target, max_iter=200, step=0.1):
     J_np = sp.lambdify([q], J, 'numpy')
     
     # target pose in joint angles
-    T_goal = np.array(f_np(np.radians(target)), dtype = float)
+    x_targ, y_targ, z_targ = target
+    T_goal = np.array([[1, 0, 0, x_targ], 
+                       [0, -1, 0, y_targ],
+                       [0, 0, -1, z_targ],
+                       [0, 0, 0, 1]])
     
     # guess angles to start, and minimize error off of
     guess_thetas = [0, 0, 0, 0, 0, 0]  # in degrees
