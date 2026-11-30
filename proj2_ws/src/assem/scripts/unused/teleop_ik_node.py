@@ -18,7 +18,7 @@ from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray
 
-from ur5_kinematics import HOME, PenDownController, fk
+from proj2_ws.src.assem.scripts.unused.ur5_kinematics import HOME, PenDownController, fk
 
 
 class TeleopIK(Node):

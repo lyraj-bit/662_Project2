@@ -39,9 +39,8 @@ install(DIRECTORY
 install(
   PROGRAMS
   launch/robot_description_publisher.py
-  scripts/teleop_ik_node.py
-  scripts/teleop_keyboard.py
-  scripts/ur5_kinematics.py
+  scripts/teleop_trajectory.py
+  scripts/trace_curve.py
   DESTINATION lib/${PROJECT_NAME}
   )
 

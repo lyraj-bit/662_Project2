@@ -31,7 +31,7 @@ class Replicate(Node):
 
     def replicate_traj(self, msg.data):
         trajectory_list = msg.data
-        #Iterate every (x,y, z)
+        #Iterate every (x,y,z)
         for pose in trajectory_list:
             pose_x = pose[0]
             pose_y = pose[1]
@@ -42,7 +42,7 @@ class Replicate(Node):
             #-
             #-
             #-
-            joint_positions =[joint_one,joint_five, joint_four, joint_six, elbow_joint, shoulder_joint]
+            joint_positions =['joint_one', 'shoulder_joint', 'elbow_joint', 'joint_four', 'joint_five', 'joint_six']
             self.joint_position_pub.publish(joint_positions)
 
 

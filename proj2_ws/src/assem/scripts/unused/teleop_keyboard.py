@@ -1,20 +1,3 @@
-#!/usr/bin/env python3
-"""Keyboard -> /teleop/cmd_vel (geometry_msgs/Twist) at 10 Hz.
-
-  W / S : +x / -x      A / D : +y / -y      R / F : +z / -z (pen up / down)
-  X or space : stop    Q : quit
-
-Run in its OWN terminal (needs a real TTY, so not via ros2 launch):
-    ros2 run assem teleop_keyboard.py
-
-Backends:
-  terminal (default): terminals send no key-up events, so a key counts as "held" for
-      `hold_timeout` seconds after its last character. Auto-repeat has an initial delay
-      (~0.3-0.5 s), so expect a short stutter right after the first press.
-  pynput (-p backend:=pynput): real press/release events and diagonals. Needs
-      `pip install pynput` and an X11 session; it listens globally (any window focus).
-"""
-
 import os
 import select
 import sys

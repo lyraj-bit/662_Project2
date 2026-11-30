@@ -34,7 +34,6 @@ T6tool = sp.Matrix([[1, 0, 0, 0],
                     [0, 1, 0, -0.06],
                     [0, 0, 1, 0.133],
                     [0, 0, 0, 1]])
-
 # transformation matrix from base to end effector
 T02 = sp.simplify(T01 * T12)
 T03 = sp.simplify(T02 * T23)
@@ -75,7 +74,6 @@ def ik_sol(T0tool, q, target, max_iter=200, step=0.1): # target = [x, y, z]
                        [0, -1, 0, y_targ],
                        [0, 0, -1, z_targ],
                        [0, 0, 0, 1]])
-    
     # guess angles to start, and minimize error off of
     guess_thetas = [0, 0, 0, 0, 0, 0]  # in degrees
     thetas = np.radians(guess_thetas)

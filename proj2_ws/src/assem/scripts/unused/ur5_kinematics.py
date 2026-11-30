@@ -1,6 +1,5 @@
 import numpy as np
 
-# UR5 standard DH parameters (joint 1 first). Verify these against your URDF!
 D = [0.089159, 0.0, 0.0, 0.10915, 0.09465, 0.0823]
 A = [0.0, -0.425, -0.39225, 0.0, 0.0, 0.0]
 ALPHA = [np.pi / 2, 0.0, 0.0, np.pi / 2, -np.pi / 2, 0.0]

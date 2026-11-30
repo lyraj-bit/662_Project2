@@ -54,7 +54,7 @@
 			{
 				"command" : 5,
 				"file" : 0,
-				"line" : 61,
+				"line" : 60,
 				"parent" : 0
 			},
 			{
@@ -270,9 +270,8 @@
 			"paths" : 
 			[
 				"launch/robot_description_publisher.py",
-				"scripts/teleop_ik_node.py",
-				"scripts/teleop_keyboard.py",
-				"scripts/ur5_kinematics.py"
+				"scripts/teleop_trajectory.py",
+				"scripts/trace_curve.py"
 			],
 			"type" : "file"
 		},

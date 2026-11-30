@@ -65,9 +65,8 @@ endif()
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/assem" TYPE PROGRAM FILES
     "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/launch/robot_description_publisher.py"
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/teleop_ik_node.py"
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/teleop_keyboard.py"
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/ur5_kinematics.py"
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/teleop_trajectory.py"
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/trace_curve.py"
     )
 endif()
 

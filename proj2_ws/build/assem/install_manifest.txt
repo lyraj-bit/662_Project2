@@ -1,9 +1,5 @@
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem copy.csv
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.csv
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.csv
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf.xacro
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf copy.xacro
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.urdf.xacro
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_three_link.STL
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_six_link.STL
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/pen_link.STL
@@ -25,12 +21,8 @@
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//worlds/empty_world.world
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/joint_names_assem.yaml
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/control.yaml
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem copy.csv
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.csv
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.csv
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf.xacro
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/assem.urdf copy.xacro
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//urdf/old_assem.urdf.xacro
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_three_link.STL
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/joint_six_link.STL
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//meshes/pen_link.STL
@@ -72,9 +64,8 @@
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build/COLCON_IGNORE
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//materials/build/.built_by
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/robot_description_publisher.py
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/teleop_ik_node.py
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/teleop_keyboard.py
-/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/ur5_kinematics.py
+/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/teleop_trajectory.py
+/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/lib/assem/trace_curve.py
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/ament_index/resource_index/package_run_dependencies/assem
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/ament_index/resource_index/parent_prefix_path/assem
 /home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem/environment/ament_prefix_path.sh
