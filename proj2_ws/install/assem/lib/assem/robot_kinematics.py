@@ -1,13 +1,13 @@
 import numpy as np
 
-# establish DH table
+# establish DH table (a, d, alpha)
 dh_table = [
-    (0, 0.089159, np.pi/2),
-    (-0.425, 0, 0),
-    (-0.39225, 0, 0),
-    (0, 0.10915, np.pi/2),
-    (0, 0.09465, -np.pi/2),
-    (0, 0.0823, 0)
+    (0, 0.09982, np.pi/2),
+    (0.4316, 0, 0),
+    (0.3918, 0, 0),
+    (0, 0.11432, np.pi/2),
+    (0, 0.09577, -np.pi/2),
+    (0, 0.04852, 0)
 ]
 
 # set matrix from frame 6 to endpoint of tool

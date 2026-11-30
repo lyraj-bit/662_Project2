@@ -76,10 +76,7 @@ class KeyboardControlNode(Node):
         # Save terminal settings
         self.settings = termios.tcgetattr(sys.stdin)
 
-    # --------------------------------------------------
-    # Keyboard input
-    # --------------------------------------------------
-
+    # keyboard input
     def getKey(self):
 
         tty.setraw(sys.stdin.fileno())
@@ -101,10 +98,7 @@ class KeyboardControlNode(Node):
 
         return key
 
-    # --------------------------------------------------
-    # Joint state callback
-    # --------------------------------------------------
-
+    # store joint state locally when topic is published
     def joint_state_callback(self, msg):
 
         joint_positions = dict(zip(msg.name, msg.position))
@@ -121,10 +115,7 @@ class KeyboardControlNode(Node):
 
         # print(self.current_joint_positions)
 
-    # --------------------------------------------------
-    # Start recording
-    # --------------------------------------------------
-
+    # record trajectory to be redrawn
     def start_signal(self):
 
         if self.current_joint_positions is None:
@@ -156,10 +147,7 @@ class KeyboardControlNode(Node):
         print("o: Pause/resume recording")
         print("q: Finish recording")
 
-    # --------------------------------------------------
-    # Publish joint commands
-    # --------------------------------------------------
-
+    # send commanded joint states q to controller
     def publish_joint_positions(self, target_joint_angles):
 
         msg = Float64MultiArray()
@@ -171,10 +159,7 @@ class KeyboardControlNode(Node):
 
         self.command_pub.publish(msg)
 
-    # --------------------------------------------------
-    # Publish trajectory
-    # -------------------------------------------------- <-------------------NEED TO CHANGE TO SEND JOINT ANGLES INSTEAD OF CART. COORDS 
-
+    # publish recorded trajectory
     def publish_trajectory(self):
 
         msg = Float64MultiArray()
@@ -191,10 +176,7 @@ class KeyboardControlNode(Node):
             f"{len(self.pose_trajectory)} points."
         )
 
-    # --------------------------------------------------
-    # Control loop
-    # --------------------------------------------------
-
+    # determines current position, waits for movement command, increments position, retrieves new q
     def control_loop(self):
 
         print("\nKeyboard control ready.")
@@ -207,10 +189,7 @@ class KeyboardControlNode(Node):
 
             key = self.getKey()
 
-            # ------------------------------------------
-            # Wait for recording to start
-            # ------------------------------------------
-
+            # start recording
             if not self.recording:
 
                 if key == 'p':
@@ -218,10 +197,7 @@ class KeyboardControlNode(Node):
 
                 continue
 
-            # ------------------------------------------
-            # Finish recording
-            # ------------------------------------------
-
+            # stop recording
             if key == 'q':
 
                 self.recording = False
@@ -232,10 +208,7 @@ class KeyboardControlNode(Node):
 
                 break
 
-            # ------------------------------------------
-            # Pause/resume recording
-            # ------------------------------------------
-
+            # pause recording
             if key == 'o':
 
                 self.paused = not self.paused
@@ -250,17 +223,11 @@ class KeyboardControlNode(Node):
             if self.paused:
                 continue
 
-            # ------------------------------------------
-            # Only process movement keys
-            # ------------------------------------------
 
             if key not in ['w', 's', 'a', 'd', 'r', 'f']:
                 continue
 
-            # ------------------------------------------
-            # Rate limiting
-            # ------------------------------------------
-
+            # limit input rate
             current_time = time.time()
 
             if current_time - self.last_record_time < RECORD_RATE:
@@ -268,23 +235,17 @@ class KeyboardControlNode(Node):
 
             self.last_record_time = current_time
 
-            # ------------------------------------------
-            # Get current end-effector position using FK
-            # ------------------------------------------
-
+            # get current end effector position w/ fk
             T_prev, T_current = fk(self.current_joint_positions)
 
             pose = T_current[:3, 3].copy()
 
             print("Current end-effector position: ")
             print(pose)
-            # ------------------------------------------
-            # Apply keyboard movement
-            # ------------------------------------------
 
+            # increment position based on keyboard input
             if key == 'w':
                 pose[0] += STEP_SIZE
-                
 
             elif key == 's':
                 pose[0] -= STEP_SIZE
@@ -301,34 +262,20 @@ class KeyboardControlNode(Node):
             elif key == 'f':
                 pose[2] -= STEP_SIZE
 
-            # ------------------------------------------
-            # Calculate IK
-            # ------------------------------------------
-
+            # get target joint angles with ik
             target_joint_angles, J = ik(self.current_joint_positions, pose)
 
-            # ------------------------------------------
-            # Publish joint commands
-            # ------------------------------------------
-
+            # publish target joint angles
             self.publish_joint_positions(target_joint_angles)
 
             T_prev, measured_T = fk(self.current_joint_positions)
-            print(measured_T[0:3, 0:3], measured_T[0:3, 3])
+            # print(measured_T[0:3, 0:3], measured_T[0:3, 3])
 
-            # ------------------------------------------
-            # Store new target joint state
-            # ------------------------------------------
-            
+            # store in trajectory list
             self.pose_trajectory.append(np.asarray(target_joint_angles, dtype=float).copy().tolist())
 
             print("Target joint angles:")
             print(target_joint_angles)
-
-
-# ------------------------------------------------------
-# Main
-# ------------------------------------------------------
 
 def main(args=None):
 
