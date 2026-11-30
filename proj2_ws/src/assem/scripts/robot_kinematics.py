@@ -131,7 +131,7 @@ def ik(thetas, target, max_iter=200, step=0.1):
         # check size of error, if small enough, break
         e_len = np.linalg.norm(e)
 
-        if e_len < 1e-3:
+        if e_len < 1e-5:
             break
     
         # now solve for xdot = J * qdot
