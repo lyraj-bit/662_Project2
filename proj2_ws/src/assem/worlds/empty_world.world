@@ -3,7 +3,7 @@
   <world name="default">
     <model name='canvas_with_square'>
           <static>true</static>
-          <pose>-1.5 0 0.001 0 -0 0</pose>
+          <pose>-0.6 0 0.001 0 -0 0</pose>
           <link name='link'>
             <inertial>
               <mass>1</mass>
@@ -20,7 +20,7 @@
             <collision name='collision'>
               <geometry>
                 <box>
-                  <size>2.0 1.0 0.002</size>
+                  <size>1.0 1.0 0.002</size>
                 </box>
               </geometry>
               <max_contacts>10</max_contacts>
@@ -40,16 +40,18 @@
             <visual name='visual'>
               <geometry>
                 <box>
-                  <size>2.0 1.0 0.002</size>
+                  <size>1.0 1.0 0.002</size>
                 </box>
               </geometry>
-              <material>
-                <script>
-                  <uri>file://@MATERIALS_DIR@/scripts</uri>
-                  <uri>file://@MATERIALS_DIR@/textures</uri>
-                  <name>Custom/SquareCanvas</name>
-                </script>
-              </material>
+            </visual>
+            <visual name='image_visual'>
+              <pose>0 0 0.001 0 0 0</pose>
+              <geometry>
+                <mesh>
+                  <uri>file:///home/pranav/proj2_ws/src/assem/worlds/3dmodel.dae</uri>
+                  <scale>5 5 5</scale>
+                </mesh>
+              </geometry>
             </visual>
             <self_collide>0</self_collide>
             <enable_wind>0</enable_wind>
@@ -58,7 +60,7 @@
         </model>
     <model name='blank_white_canvas'>
           <static>true</static>
-          <pose>1.5 0 0.001 0 -0 0</pose>
+          <pose>0.6 0 0.001 0 -0 0</pose>
           <link name='link'>
             <inertial>
               <mass>1</mass>
@@ -95,13 +97,13 @@
             <visual name='visual'>
               <geometry>
                 <box>
-                  <size>2.0 1.0 0.002</size>
+                  <size>1.0 1.0 0.002</size>
                 </box>
               </geometry>
               <material>
                 <script>
                   <name>Gazebo/White</name>
-                  <uri>file://media/materials/scripts/Gazebo.material</uri>
+                  <uri>model://media/materials/scripts/gazebo.material</uri>
                 </script>
               </material>
             </visual>
