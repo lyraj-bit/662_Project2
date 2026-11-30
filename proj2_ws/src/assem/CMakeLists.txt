@@ -41,6 +41,8 @@ install(
   launch/robot_description_publisher.py
   scripts/teleop_trajectory.py
   scripts/trace_curve.py
+  scripts/robot_kinematics.py
+  scripts/replication.py
   DESTINATION lib/${PROJECT_NAME}
   )
 
