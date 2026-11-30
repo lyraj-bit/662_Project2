@@ -41,68 +41,69 @@ T06 = sp.simplify(T05 * T56)
 print("final transformation matrix T06:")
 sp.pprint(T06.evalf(5))
 
-tool_position = T06[0:3, 3] # WANT ORIENTATION AS WELL
 
-T00 = sp.diag(1, 1, 1, 1) 
-previous = [T00, T01, T02, T03, T04, T05]
-
-# find the jacobian
-J = sp.zeros(6, 6)
-for i in range(6):
-    z = previous[i][0:3, 2]
-    O = previous[i][0:3, 3]
-    v = z.cross(tool_position - O)
-    J[0:3, i] = v
-    J[3:6, i] = z 
-J = sp.simplify(J)
-
-print("Jacobian:")
-sp.pprint(J.evalf(5))
-
-# inverse kin to solve for joint angles
-f_np = sp.lambdify([q], T06, 'numpy')
-J_np = sp.lambdify([q], J, 'numpy')
-
-# target pose - REPLACE WITH WANTED VALUES
-target_thetas = [35, -90, 90, 0, 45, 0]  # in degrees
-target_thetas_rad = np.radians(target_thetas)
-T_goal = np.array(f_np(target_thetas_rad), dtype = float)
-
-# guess angles to start, and minimize error off of
-guess_thetas = [0, 0, 0, 0, 0, 0]  # in degrees
-thetas = np.radians(guess_thetas)
-
-# loop to solve for joint angles using xdot = J * qdot
-for i in range(200):
-    T_current = np.array(f_np(thetas), dtype=float)
-
-    p_goal = T_goal[0:3, 3]
-    p_current = T_current[0:3, 3]
-    p_e = p_goal - p_current
-
-    x_current = T_current[0:3, 0]
-    x_goal = T_goal[0:3, 0]
-
-    y_current = T_current[0:3, 1]
-    y_goal = T_goal[0:3, 1]
-
-    z_current = T_current[0:3, 2]
-    z_goal = T_goal[0:3, 2]
-
-    R_e = 0.5 * (np.cross(x_current, x_goal) + np.cross(y_current, y_goal) + np.cross(z_current, z_goal))
-
-    e = np.array([p_e[0], p_e[1], p_e[2], R_e[0], R_e[1], R_e[2]])
-
-    # check size of error, if small enough, break
-    e_len = np.sqrt(np.sum(e**2))
-    if e_len < 1e-3:
-        break
-
-    # now solve for xdot = J * qdot
-    x_dot = e
-    J_current = np.array(J_np(thetas), dtype=float)
-    q_dot = np.linalg.pinv(J_current) @ x_dot
-
-    # update thetas
-    thetas = thetas + q_dot * 0.1  # step size
+def ik_sol(T06, q, target, max_iter=200, step=0.1):
+    tool_position = T06[0:3, 3] # WANT ORIENTATION AS WELL
     
+    T00 = sp.diag(1, 1, 1, 1) 
+    previous = [T00, T01, T02, T03, T04, T05]
+    
+    # find the jacobian
+    J = sp.zeros(6, 6)
+    for i in range(6):
+        z = previous[i][0:3, 2]
+        O = previous[i][0:3, 3]
+        v = z.cross(tool_position - O)
+        J[0:3, i] = v
+        J[3:6, i] = z 
+    J = sp.simplify(J)
+    
+    # inverse kin to solve for joint angles
+    f_np = sp.lambdify([q], T06, 'numpy')
+    J_np = sp.lambdify([q], J, 'numpy')
+    
+    # target pose 
+    T_goal = np.array(f_np(np.radians(target)), dtype = float)
+    
+    # guess angles to start, and minimize error off of
+    guess_thetas = [0, 0, 0, 0, 0, 0]  # in degrees
+    thetas = np.radians(guess_thetas)
+    
+    # loop to solve for joint angles using xdot = J * qdot
+    for i in range(max_iter):
+        T_current = np.array(f_np(thetas), dtype=float)
+    
+        p_goal = T_goal[0:3, 3]
+        p_current = T_current[0:3, 3]
+        p_e = p_goal - p_current
+    
+        x_current = T_current[0:3, 0]
+        x_goal = T_goal[0:3, 0]
+    
+        y_current = T_current[0:3, 1]
+        y_goal = T_goal[0:3, 1]
+    
+        z_current = T_current[0:3, 2]
+        z_goal = T_goal[0:3, 2]
+    
+        R_e = 0.5 * (np.cross(x_current, x_goal) + np.cross(y_current, y_goal) + np.cross(z_current, z_goal))
+    
+        e = np.array([p_e[0], p_e[1], p_e[2], R_e[0], R_e[1], R_e[2]])
+    
+        # check size of error, if small enough, break
+        e_len = np.sqrt(np.sum(e**2))
+        if e_len < 1e-3:
+            break
+    
+        # now solve for xdot = J * qdot
+        x_dot = e
+        J_current = np.array(J_np(thetas), dtype=float)
+        q_dot = np.linalg.pinv(J_current) @ x_dot
+    
+        # update thetas
+        thetas = thetas + step* q_dot
+
+    return thetas, J
+
+# print("Jacobian:")
+# sp.pprint(J.evalf(5))
