@@ -3,8 +3,8 @@ import numpy as np
 # establish DH table (a, d, alpha, theta)
 dh_table = [
     (0, 0.09982, np.pi/2, 0),
-    (0.4316, 0, 0, -np.pi/2),
-    (0.3918, 0, 0, 0),
+    (-0.4316, 0, 0, -np.pi/2),
+    (-0.3918, 0, 0, 0),
     (0, 0.11432, np.pi/2, -np.pi/2),
     (0, 0.09577, -np.pi/2, 0),
     (0, 0.04852, 0, 0)
@@ -118,10 +118,6 @@ def ik(thetas, target, max_iter=200, step=0.1):
 
         # Only constrain the x and y components of orientation
         orientation_error = R_e[0:2]
-
-        # --------------------------------------------------
-        # Reduced Jacobian (5 x 6)
-        # --------------------------------------------------
 
         J[0:3, :] = J_full[0:3, :]
         J[3:5, :] = J_full[3:5, :]

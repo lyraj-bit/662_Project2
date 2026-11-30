@@ -66,7 +66,7 @@ class KeyboardControlNode(Node):
 
         self.pose_trajectory = []
 
-        self.current_joint_positions = None
+        self.current_joint_positions = []
 
         self.recording = False
         self.paused = False
@@ -200,6 +200,8 @@ class KeyboardControlNode(Node):
                     for T in T_prev:
                         print("\n")
                         print(T)
+                    print("\n")
+                    print(T_current)
 
                 continue
 
@@ -250,45 +252,76 @@ class KeyboardControlNode(Node):
 
             pose = T_current[:3, 3].copy()
 
-            print("Current end-effector position: ")
+            print("Current end-effector position:\n")
             for coord in pose:
-                print("\n")
                 print(coord)
             print("\n")
 
             # increment position based on keyboard input
             if key == 'w':
                 pose[0] += STEP_SIZE
+                print("New target end-effector position:\n")
+                for coord in pose:
+                    print(coord)
 
             elif key == 's':
                 pose[0] -= STEP_SIZE
+                print("New target end-effector position:\n")
+                for coord in pose:
+                    print(coord)
 
             elif key == 'd':
                 pose[1] -= STEP_SIZE
+                print("New target end-effector position:\n")
+                for coord in pose:
+                    print(coord)
 
             elif key == 'a':
                 pose[1] += STEP_SIZE
-
+                print("New target end-effector position:\n")
+                for coord in pose:
+                    print(coord)
+                    
             elif key == 'r':
                 pose[2] += STEP_SIZE
+                print("New target end-effector position:\n")
+                for coord in pose:
+                    print(coord)
 
             elif key == 'f':
                 pose[2] -= STEP_SIZE
+                print("New target end-effector position:\n")
+                for coord in pose:
+                    print(coord)
 
             # get target joint angles with ik
             target_joint_angles, J = ik(self.current_joint_positions, pose)
 
+            print("\nTarget joint angles:")
+            print(target_joint_angles)
+
             # publish target joint angles
             self.publish_joint_positions(target_joint_angles)
 
+            # wait x ms to update local joint state
+            time.sleep(0.5)
+
+            self.current_joint_positions = target_joint_angles
+
             T_base, T_prev, measured_T = fk(self.current_joint_positions)
             # print(measured_T[0:3, 0:3], measured_T[0:3, 3])
+            coords = measured_T[0:3, 3].copy()
 
             # store in trajectory list
             self.pose_trajectory.append(np.asarray(target_joint_angles, dtype=float).copy().tolist())
 
-            print("Target joint angles:")
-            print(target_joint_angles)
+            print("\nNew joint angles:")
+            print(self.current_joint_positions)
+
+            print("\nNew Measured end-effector position")
+            for coord in coords:
+                print(coord)
+            print("\n\n\n")
 
 def main(args=None):
 
