@@ -6,6 +6,7 @@
 #When the user presses "s", start extracting x, y ,and z every some seconds from odem
 
 
+import time
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -18,9 +19,6 @@ import tty
 import termios
 from pynput import keyboard
 
-# Define key codes
-STEP_SIZE = 0.5
-
 class Replicate(Node):
 
     def __init__(self):
@@ -29,27 +27,19 @@ class Replicate(Node):
         self.joint_position_pub = self.create_publisher(Float64MultiArray, '/position_controller/commands', 10)
         self.traj_sub = self.create_subscription(Float64MultiArray, "/send_trajectory",self.replicate_traj, 10)
 
-    def replicate_traj(self, msg.data):
+    def replicate_traj(self, msg):
+        self.get_logger().info(f"Recieved trajectory")
         trajectory_list = msg.data
-        #Iterate every (x,y,z)
-        for pose in trajectory_list:
-            pose_x = pose[0]
-            pose_y = pose[1]
-            pose_z = pose[2]
-            #Here add the math to get joints configs and store in variables
-            #-
-            #-
-            #-
-            #-
-            #-
-            joint_positions =['joint_one', 'shoulder_joint', 'elbow_joint', 'joint_four', 'joint_five', 'joint_six']
-            self.joint_position_pub.publish(joint_positions)
+        #Iterate through trajectory and publish the joint angles of each recorded entry to the model. 
+        for joint_config in trajectory_list:
+            time.sleep(0.1)
+            self.joint_position_pub.publish(joint_config)
 
 
 def main(args=None):
     rclpy.init(args=args)
     node = Replicate()
-    node.run_keyboard_control()
+    node.replicate_traj()
     node.destroy_node()
     rclpy.shutdown()
 
