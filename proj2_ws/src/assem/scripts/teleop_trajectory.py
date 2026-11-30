@@ -128,7 +128,7 @@ class KeyboardControlNode(Node):
         self.pose_trajectory = []
 
         # Get current end-effector position using FK
-        T_prev, T_current = fk(self.current_joint_positions)
+        T_base, T_prev, T_current = fk(self.current_joint_positions)
 
         print(T_current)
 
@@ -195,6 +195,12 @@ class KeyboardControlNode(Node):
                 if key == 'p':
                     self.start_signal()
 
+                    T_base, T_prev, T_current = fk(self.current_joint_positions)
+                    print("Transform Matrices")
+                    for T in T_prev:
+                        print("\n")
+                        print(T)
+
                 continue
 
             # stop recording
@@ -236,12 +242,19 @@ class KeyboardControlNode(Node):
             self.last_record_time = current_time
 
             # get current end effector position w/ fk
-            T_prev, T_current = fk(self.current_joint_positions)
+            T_base, T_prev, T_current = fk(self.current_joint_positions)
+
+            # for T in T_prev:
+            #     print("Transform Matrix")
+            #     print(T)
 
             pose = T_current[:3, 3].copy()
 
             print("Current end-effector position: ")
-            print(pose)
+            for coord in pose:
+                print("\n")
+                print(coord)
+            print("\n")
 
             # increment position based on keyboard input
             if key == 'w':
@@ -268,7 +281,7 @@ class KeyboardControlNode(Node):
             # publish target joint angles
             self.publish_joint_positions(target_joint_angles)
 
-            T_prev, measured_T = fk(self.current_joint_positions)
+            T_base, T_prev, measured_T = fk(self.current_joint_positions)
             # print(measured_T[0:3, 0:3], measured_T[0:3, 3])
 
             # store in trajectory list
