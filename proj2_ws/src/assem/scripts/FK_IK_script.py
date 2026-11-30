@@ -30,6 +30,10 @@ T23 = tMatrix(dh_table[2][0], dh_table[2][1], dh_table[2][2], q3)
 T34 = tMatrix(dh_table[3][0], dh_table[3][1], dh_table[3][2], q4)
 T45 = tMatrix(dh_table[4][0], dh_table[4][1], dh_table[4][2], q5)
 T56 = tMatrix(dh_table[5][0], dh_table[5][1], dh_table[5][2], q6)
+T6tool = sp.Matrix([[1, 0, 0, 0], 
+                    [0, 1, 0, -0.06],
+                    [0, 0, 1, 0.133],
+                    [0, 0, 0, 1]])
 
 # transformation matrix from base to end effector
 T02 = sp.simplify(T01 * T12)
@@ -38,12 +42,15 @@ T04 = sp.simplify(T03 * T34)
 T05 = sp.simplify(T04 * T45)
 T06 = sp.simplify(T05 * T56)
 
-print("final transformation matrix T06:")
-sp.pprint(T06.evalf(5))
+T0tool = sp.simplify(T06 * T6tool)
+
+print("final transformation matrix T0tool:")
+sp.pprint(T0tool.evalf(5))
 
 
-def ik_sol(T06, q, target, max_iter=200, step=0.1):
-    tool_position = T06[0:3, 3] # WANT ORIENTATION AS WELL
+
+def ik_sol(T0tool, q, target, max_iter=200, step=0.1):
+    tool_position = T0tool[0:3, 3] # WANT ORIENTATION AS WELL
     
     T00 = sp.diag(1, 1, 1, 1) 
     previous = [T00, T01, T02, T03, T04, T05]
@@ -59,7 +66,7 @@ def ik_sol(T06, q, target, max_iter=200, step=0.1):
     J = sp.simplify(J)
     
     # inverse kin to solve for joint angles
-    f_np = sp.lambdify([q], T06, 'numpy')
+    f_np = sp.lambdify([q], T0tool, 'numpy')
     J_np = sp.lambdify([q], J, 'numpy')
     
     # target pose 
