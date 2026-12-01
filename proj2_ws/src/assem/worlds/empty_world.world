@@ -48,7 +48,7 @@
               <pose>0 0 0.001 0 0 0</pose>
               <geometry>
                 <mesh>
-                  <uri>file://3dmodel.dae</uri>
+                  <uri>file:///home/pranav/Project_2/662_Project2/proj2_ws/src/assem/worlds/3dmodel.dae</uri>
                   <scale>5 5 5</scale>
                 </mesh>
               </geometry>

@@ -102,7 +102,7 @@ def ik(thetas, target, max_iter=200, step=0.1, tolerance = 1e-5, lam=0.05):
         if e_len < tolerance:
             break
     
-        # now solve for xdot = J * qdot
+        # solve for xdot = J * qdot
         # x_dot = e
         dq = J.T @ np.linalg.solve(J @ J.T + lam**2 * np.eye(5), e)
         thetas += step * dq
