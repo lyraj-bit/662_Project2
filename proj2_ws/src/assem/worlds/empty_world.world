@@ -48,7 +48,7 @@
               <pose>0 0 0.001 0 0 0</pose>
               <geometry>
                 <mesh>
-                  <uri>file:///home/pranav/proj2_ws/src/assem/worlds/3dmodel.dae</uri>
+                  <uri>file://3dmodel.dae</uri>
                   <scale>5 5 5</scale>
                 </mesh>
               </geometry>
@@ -77,7 +77,7 @@
             <collision name='collision'>
               <geometry>
                 <box>
-                  <size>2.0 1.0 0.002</size>
+                  <size>1.0 1.0 0.002</size>
                 </box>
               </geometry>
               <max_contacts>10</max_contacts>

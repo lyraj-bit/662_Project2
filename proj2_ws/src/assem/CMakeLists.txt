@@ -42,6 +42,7 @@ install(
   scripts/teleop_trajectory.py
   scripts/trace_curve.py
   scripts/robot_kinematics.py
+  scripts/FK_IK_script.py
   scripts/replication.py
   DESTINATION lib/${PROJECT_NAME}
   )

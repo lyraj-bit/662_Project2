@@ -470,8 +470,6 @@
   </hardware>
   <joint name="joint_one">
       <command_interface name="position">
-          <param name="min">-3.14</param>
-          <param name="max">3.14</param>
       </command_interface>
       <state_interface name="position">
         <param name="initial_value">0.0</param>

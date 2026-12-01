@@ -96,23 +96,24 @@ J = sp.simplify(J)
 print("Symbolic Jacobian:")
 sp.pprint(J.evalf(5))
 
+T00 = sp.diag(1, 1, 1, 1) 
+previous = [T00, T01, T02, T03, T04, T05]
+    
+# find the jacobian
+J = sp.zeros(6, 6)
+for i in range(6):
+    z = previous[i][0:3, 2]
+    O = previous[i][0:3, 3]
+    v = z.cross(tool_position - O)
+    J[0:3, i] = v
+    J[3:6, i] = z 
+J = sp.simplify(J)
 
 # CHANGED: target is now a full 4x4 goal pose, and guess_deg is the starting guess
-def ik(T0tool, q, target, max_iter=200, step=0.1, guess_deg=[0, 0, 0, 0, 0, 0]):
+def ik(q, target, max_iter=200, step=0.1, guess_deg=[0, 0, 0, 0, 0, 0]):
     tool_position = T0tool[0:3, 3] # WANT ORIENTATION AS WELL
     
-    T00 = sp.diag(1, 1, 1, 1) 
-    previous = [T00, T01, T02, T03, T04, T05]
     
-    # find the jacobian
-    J = sp.zeros(6, 6)
-    for i in range(6):
-        z = previous[i][0:3, 2]
-        O = previous[i][0:3, 3]
-        v = z.cross(tool_position - O)
-        J[0:3, i] = v
-        J[3:6, i] = z 
-    J = sp.simplify(J)
     
     # inverse kin to solve for joint angles
     f_np = sp.lambdify([q], T0tool, 'numpy')

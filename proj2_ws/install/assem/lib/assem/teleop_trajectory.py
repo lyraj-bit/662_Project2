@@ -23,7 +23,7 @@ import time
 from robot_kinematics import fk, ik
 
 # Define step_size and rate of data collection
-STEP_SIZE = 0.01
+STEP_SIZE = 0.05
 RECORD_RATE = 0.1
 
 
@@ -61,7 +61,7 @@ class KeyboardControlNode(Node):
             JointState,
             '/joint_states',
             self.joint_state_callback,
-            10
+            1
         )
 
         self.pose_trajectory = []
@@ -113,12 +113,13 @@ class KeyboardControlNode(Node):
 
             self.current_joint_positions = np.array(q)
 
+        # print("JS Callback - Updating Joint States:")
         # print(self.current_joint_positions)
 
     # record trajectory to be redrawn
     def start_signal(self):
 
-        if self.current_joint_positions is None:
+        if len(self.current_joint_positions) != 6:
             self.get_logger().warn("Waiting for joint states...")
             return
 
@@ -303,10 +304,11 @@ class KeyboardControlNode(Node):
             # publish target joint angles
             self.publish_joint_positions(target_joint_angles)
 
-            # wait x ms to update local joint state
-            time.sleep(0.5)
+            # wait for robot to move and process state callbacks
+            wait_start = time.time()
 
-            self.current_joint_positions = target_joint_angles
+            while time.time() - wait_start < 0.03:
+                rclpy.spin_once(self, timeout_sec=0.01)
 
             T_base, T_prev, measured_T = fk(self.current_joint_positions)
             # print(measured_T[0:3, 0:3], measured_T[0:3, 3])

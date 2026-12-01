@@ -68,6 +68,7 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
     "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/teleop_trajectory.py"
     "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/trace_curve.py"
     "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/robot_kinematics.py"
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/FK_IK_script.py"
     "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/replication.py"
     )
 endif()
