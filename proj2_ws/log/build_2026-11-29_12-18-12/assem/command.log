@@ -1,2 +1,0 @@
-Invoking command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem -- -j8 -l8
-Invoked command in '/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem -- -j8 -l8
