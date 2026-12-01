@@ -72,8 +72,8 @@ T06 = sp.simplify(T05 * T56)
 T0tool = sp.simplify(T06 * T6tool)
 
 # print symbolic transformation matrix
-print("final transformation matrix T0tool:")
-sp.pprint(T0tool.evalf(5))
+# print("final transformation matrix T0tool:")
+# sp.pprint(T0tool.evalf(5))
 
 
 # geometric symbolic Jacobian
@@ -93,36 +93,33 @@ for i in range(6):
 J = sp.simplify(J)
 
 # print symbolic Jacobian
-print("Symbolic Jacobian:")
-sp.pprint(J.evalf(5))
+# print("Symbolic Jacobian:")
+# sp.pprint(J.evalf(5))
 
-T00 = sp.diag(1, 1, 1, 1) 
-previous = [T00, T01, T02, T03, T04, T05]
-    
-# find the jacobian
-J = sp.zeros(6, 6)
-for i in range(6):
-    z = previous[i][0:3, 2]
-    O = previous[i][0:3, 3]
-    v = z.cross(tool_position - O)
-    J[0:3, i] = v
-    J[3:6, i] = z 
-J = sp.simplify(J)
 
 # CHANGED: target is now a full 4x4 goal pose, and guess_deg is the starting guess
-def ik(q, target, max_iter=200, step=0.1, guess_deg=[0, 0, 0, 0, 0, 0]):
-    tool_position = T0tool[0:3, 3] # WANT ORIENTATION AS WELL
+def ik(T0tool, q, target, max_iter=200, step=0.1, guess_deg=[0, 0, 0, 0, 0, 0]):
+    tool_position = T0tool[0:3, 3]
     
+    T00 = sp.diag(1, 1, 1, 1) 
+    previous = [T00, T01, T02, T03, T04, T05]
     
+    # find the jacobian
+    J = sp.zeros(6, 6)
+    for i in range(6):
+        z = previous[i][0:3, 2]
+        O = previous[i][0:3, 3]
+        v = z.cross(tool_position - O)
+        J[0:3, i] = v
+        J[3:6, i] = z 
+    J = sp.simplify(J)
     
     # inverse kin to solve for joint angles
     f_np = sp.lambdify([q], T0tool, 'numpy')
     J_np = sp.lambdify([q], J, 'numpy')
     
-    # CHANGED: goal is the pose passed in (a reachable pose, orientation included)
     T_goal = np.array(target, dtype=float)
 
-    # CHANGED: start guess comes from the argument
     guess_thetas = guess_deg  # in degrees
     thetas = np.radians(guess_thetas)
     
@@ -149,7 +146,7 @@ def ik(q, target, max_iter=200, step=0.1, guess_deg=[0, 0, 0, 0, 0, 0]):
     
         # check size of error, if small enough, break
         e_len = np.sqrt(np.sum(e**2))
-        if e_len < 1e-6:   # CHANGED: 1e-3 -> 1e-6
+        if e_len < 1e-6:
             break
     
         # now solve for xdot = J * qdot
@@ -165,8 +162,8 @@ def ik(q, target, max_iter=200, step=0.1, guess_deg=[0, 0, 0, 0, 0, 0]):
 
 
 # fk validation
-angles_deg = [0, -45, 75, -30, -60, 0]
-expected   = [-0.04791, -0.2051, 0.9001]
+angles_deg = [0, 0, 90, -90, 0, 0]
+expected   = [-0.3918, -0.29584, 0.6872]
 tol        = 2e-3          # 2 mm
 
 result = fk_np(np.radians(angles_deg))
@@ -182,16 +179,11 @@ print(T, "\n")
 
 
 # ik validation
-q_true_deg = [0, -45, 75, -30, -60, 0]
+q_true_deg = [0, 0, 90, -90, 0, 0]
 T_goal = np.array(fk_np(np.radians(q_true_deg))[2], dtype=float)
+T_goal[0:3, 3] = [-0.3918, -0.29584, 0.6872] 
 
 ik_sol = ik(T0tool, q, T_goal, max_iter=200, step=0.1, guess_deg=[5, -50, 80, -25, -55, 5])
-print("IK Solution (degrees):", np.degrees(ik_sol[0]))
-print("true angles (degrees):", q_true_deg)
-
-T_check = np.array(fk_np(ik_sol[0])[2], dtype=float)
-print("IK position error    :", np.linalg.norm(T_check[0:3, 3] - T_goal[0:3, 3]), "m")
-
-
-
-
+print("Position Given to IK:", T_goal[0:3, 3])
+print("IK Solution (degrees):", np.round(np.degrees(ik_sol[0]), 3))
+print("true angles (degrees):", q_true_deg, "\n")
