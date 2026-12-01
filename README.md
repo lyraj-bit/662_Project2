@@ -84,7 +84,7 @@ source install/setup.bash
 
 ## Authors
 
-Ryland Fernandez
-Lyra Jaffe
+Ryland Fernandez,
+Lyra Jaffe,
 Pranav Krishnamurthy
 
