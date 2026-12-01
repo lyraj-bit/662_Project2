@@ -2,13 +2,6 @@
 
 Teleoperation of a 6-DOF robot arm, recording trajectory and replicating it later.
 
-## Features
-
-- Forward kinematics from a DH table, including a fixed transform from frame 6 to the tool tip
-- Iterative inverse kinematics using the geometric Jacobian and damped least squares
-- Position control of the tool tip with a "tool pointing down" orientation constraint (5-DOF: x, y, z plus tool-axis direction)
-- Keyboard teleoperation that streams joint commands to the Gazebo controller
-- Joint limit handling: continuous base joint (q1), q2 restricted to [-π/2, π/2]
 
 ## Project Structure
 
