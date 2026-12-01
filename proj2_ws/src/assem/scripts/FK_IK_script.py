@@ -5,15 +5,20 @@ import numpy as np
 q1, q2, q3, q4, q5, q6 = sp.symbols('q1 q2 q3 q4 q5 q6')
 q = [q1, q2, q3, q4, q5, q6]
 
-# establish DH table
+# establish DH table (a, d, alpha, theta)
 dh_table = [
-    (0, 0.089159, sp.pi/2),
-    (-0.425, 0, 0),
-    (-0.39225, 0, 0),
-    (0, 0.10915, sp.pi/2),
-    (0, 0.09465, -sp.pi/2),
-    (0, 0.0823, 0)
+    (0, 0.09982, sp.pi/2, 0),
+    (-0.4316, 0, 0, -sp.pi/2),
+    (-0.3918, 0, 0, 0),
+    (0, 0.11432, sp.pi/2, -sp.pi/2),
+    (0, 0.09577, -sp.pi/2, 0),
+    (0, 0.04852, 0, 0)
 ]
+
+T6tool = sp.Matrix([[1, 0, 0, 0], 
+                    [0, 1, 0, -0.06],
+                    [0, 0, 1, 0.133],
+                    [0, 0, 0, 1]])
 
 # funtion for transformation matrix for each joint
 def tMatrix(a, d, alpha, angle):
@@ -24,16 +29,39 @@ def tMatrix(a, d, alpha, angle):
         [0, 0, 0, 1]])
 
 # transfer matrix between each joint
-T01 = tMatrix(dh_table[0][0], dh_table[0][1], dh_table[0][2], q1)
-T12 = tMatrix(dh_table[1][0], dh_table[1][1], dh_table[1][2], q2)
-T23 = tMatrix(dh_table[2][0], dh_table[2][1], dh_table[2][2], q3)
-T34 = tMatrix(dh_table[3][0], dh_table[3][1], dh_table[3][2], q4)
-T45 = tMatrix(dh_table[4][0], dh_table[4][1], dh_table[4][2], q5)
-T56 = tMatrix(dh_table[5][0], dh_table[5][1], dh_table[5][2], q6)
-T6tool = sp.Matrix([[1, 0, 0, 0], 
-                    [0, 1, 0, -0.06],
-                    [0, 0, 1, 0.133],
-                    [0, 0, 0, 1]])
+def fk_np(thetas):
+    # transfer matrix between each joint
+    T01 = tMatrix(dh_table[0][0], dh_table[0][1], dh_table[0][2], dh_table[0][3] + thetas[0])
+    T12 = tMatrix(dh_table[1][0], dh_table[1][1], dh_table[1][2], dh_table[1][3] + thetas[1])
+    T23 = tMatrix(dh_table[2][0], dh_table[2][1], dh_table[2][2], dh_table[2][3] + thetas[2])
+    T34 = tMatrix(dh_table[3][0], dh_table[3][1], dh_table[3][2], dh_table[3][3] + thetas[3])
+    T45 = tMatrix(dh_table[4][0], dh_table[4][1], dh_table[4][2], dh_table[4][3] + thetas[4])
+    T56 = tMatrix(dh_table[5][0], dh_table[5][1], dh_table[5][2], dh_table[5][3] + thetas[5])
+
+    # transformation matrix from base to end effector
+    T02 = T01 @ T12
+    T03 = T02 @ T23
+    T04 = T03 @ T34
+    T05 = T04 @ T45
+    T06 = T05 @ T56
+
+    T0tool = T06 @ T6tool
+    
+    T00 = np.eye(4)
+
+    T_base = [T00, T01, T02, T03, T04, T05]
+    T_prev = [T01, T12, T23, T34, T45, T56]
+
+    return T_base, T_prev, T0tool
+
+# symbolic matrices for each joint
+T01 = tMatrix(dh_table[0][0], dh_table[0][1], dh_table[0][2], dh_table[0][3] + q1)
+T12 = tMatrix(dh_table[1][0], dh_table[1][1], dh_table[1][2], dh_table[1][3] + q2)
+T23 = tMatrix(dh_table[2][0], dh_table[2][1], dh_table[2][2], dh_table[2][3] + q3)
+T34 = tMatrix(dh_table[3][0], dh_table[3][1], dh_table[3][2], dh_table[3][3] + q4)
+T45 = tMatrix(dh_table[4][0], dh_table[4][1], dh_table[4][2], dh_table[4][3] + q5)
+T56 = tMatrix(dh_table[5][0], dh_table[5][1], dh_table[5][2], dh_table[5][3] + q6)
+
 # transformation matrix from base to end effector
 T02 = sp.simplify(T01 * T12)
 T03 = sp.simplify(T02 * T23)
@@ -43,12 +71,34 @@ T06 = sp.simplify(T05 * T56)
 
 T0tool = sp.simplify(T06 * T6tool)
 
+# print symbolic transformation matrix
 print("final transformation matrix T0tool:")
 sp.pprint(T0tool.evalf(5))
 
 
+# geometric symbolic Jacobian
+tool_position = T0tool[0:3, 3]
 
-def ik_sol(T0tool, q, target, max_iter=200, step=0.1): # target = [x, y, z]
+prev_T = [sp.eye(4), T01, T02, T03, T04, T05]
+
+J = sp.zeros(6, 6)
+
+for i in range(6):
+    z = prev_T[i][0:3, 2]
+    O = prev_T[i][0:3, 3]
+
+    J[0:3, i] = z.cross(tool_position - O)  # linear velocity part
+    J[3:6, i] = z                           # angular velocity part
+
+J = sp.simplify(J)
+
+# print symbolic Jacobian
+print("Symbolic Jacobian:")
+sp.pprint(J.evalf(5))
+
+
+# CHANGED: target is now a full 4x4 goal pose, and guess_deg is the starting guess
+def ik(T0tool, q, target, max_iter=200, step=0.1, guess_deg=[0, 0, 0, 0, 0, 0]):
     tool_position = T0tool[0:3, 3] # WANT ORIENTATION AS WELL
     
     T00 = sp.diag(1, 1, 1, 1) 
@@ -68,14 +118,11 @@ def ik_sol(T0tool, q, target, max_iter=200, step=0.1): # target = [x, y, z]
     f_np = sp.lambdify([q], T0tool, 'numpy')
     J_np = sp.lambdify([q], J, 'numpy')
     
-    # target pose in joint angles
-    x_targ, y_targ, z_targ = target
-    T_goal = np.array([[1, 0, 0, x_targ], 
-                       [0, -1, 0, y_targ],
-                       [0, 0, -1, z_targ],
-                       [0, 0, 0, 1]])
-    # guess angles to start, and minimize error off of
-    guess_thetas = [0, 0, 0, 0, 0, 0]  # in degrees
+    # CHANGED: goal is the pose passed in (a reachable pose, orientation included)
+    T_goal = np.array(target, dtype=float)
+
+    # CHANGED: start guess comes from the argument
+    guess_thetas = guess_deg  # in degrees
     thetas = np.radians(guess_thetas)
     
     # loop to solve for joint angles using xdot = J * qdot
@@ -101,7 +148,7 @@ def ik_sol(T0tool, q, target, max_iter=200, step=0.1): # target = [x, y, z]
     
         # check size of error, if small enough, break
         e_len = np.sqrt(np.sum(e**2))
-        if e_len < 1e-3:
+        if e_len < 1e-6:   # CHANGED: 1e-3 -> 1e-6
             break
     
         # now solve for xdot = J * qdot
@@ -111,8 +158,39 @@ def ik_sol(T0tool, q, target, max_iter=200, step=0.1): # target = [x, y, z]
     
         # update thetas
         thetas = thetas + step* q_dot
+        thetas = (thetas + np.pi) % (2*np.pi) - np.pi
 
     return thetas, J
 
-# print("Jacobian:")
-# sp.pprint(J.evalf(5))
+
+# fk validation
+angles_deg = [0, -45, 75, -30, -60, 0]
+expected   = [-0.04791, -0.2051, 0.9001]
+tol        = 2e-3          # 2 mm
+
+result = fk_np(np.radians(angles_deg))
+T = np.array(result[2], dtype=float)
+p = T[0:3, 3]
+err = p - np.array(expected)
+
+print("angles (deg) :", angles_deg)
+print("FK position  :", np.round(p, 5), "m")
+print("expected     :", expected, "m")
+print("\nFinal transformation matrix T0tool:")
+print(T, "\n")
+
+
+# ik validation
+q_true_deg = [0, -45, 75, -30, -60, 0]
+T_goal = np.array(fk_np(np.radians(q_true_deg))[2], dtype=float)
+
+ik_sol = ik(T0tool, q, T_goal, max_iter=200, step=0.1, guess_deg=[5, -50, 80, -25, -55, 5])
+print("IK Solution (degrees):", np.degrees(ik_sol[0]))
+print("true angles (degrees):", q_true_deg)
+
+T_check = np.array(fk_np(ik_sol[0])[2], dtype=float)
+print("IK position error    :", np.linalg.norm(T_check[0:3, 3] - T_goal[0:3, 3]), "m")
+
+
+
+
