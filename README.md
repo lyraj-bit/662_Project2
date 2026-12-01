@@ -71,7 +71,7 @@ source install/setup.bash
    ros2 run assem replication.py
    ```
 
-## Controls
+## Tele-op Controls
 
 | Key | Action |
 |-----|--------|
