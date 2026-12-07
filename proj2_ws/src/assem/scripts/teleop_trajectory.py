@@ -42,6 +42,8 @@ class KeyboardControlNode(Node):
             'joint_six'
         ]
 
+        self.z_lock = False
+
         # Joint position controller publisher
         self.command_pub = self.create_publisher(
             Float64MultiArray,
@@ -147,7 +149,7 @@ class KeyboardControlNode(Node):
             f"{len(self.pose_trajectory)} points."
         )
     def teleop(self, key):
-        if key not in ['w', 's', 'a', 'd', 'r', 'f']:
+        if key not in ['w', 's', 'a', 'd', 'r', 'f', 'z']:
             return
 
         # limit input rate
@@ -194,17 +196,24 @@ class KeyboardControlNode(Node):
             for coord in pose:
                 print(coord)
                 
-        elif key == 'r':
+        elif ((key == 'r') and (self.z_lock == False)):
             pose[2] += STEP_SIZE
             print("New target end-effector position:\n")
             for coord in pose:
                 print(coord)
 
-        elif key == 'f':
+        elif ((key == 'f') and (self.z_lock == False)):
             pose[2] -= STEP_SIZE
             print("New target end-effector position:\n")
             for coord in pose:
                 print(coord)
+
+        elif key == 'z':
+            self.z_lock = not self.z_lock
+            if self.z_lock:
+                print("Z-axis movement locked.")
+            else:
+                print("Z-axis movement unlocked.")
 
         # get target joint angles with ik
         target_joint_angles, J = ik(self.current_joint_positions, pose)
@@ -249,6 +258,7 @@ class KeyboardControlNode(Node):
         print("o: Pause/resume recording")
         print("q: Finish recording")
         print("p: Start recording")
+        print("z: Lock/unlock Z-axis movement")
 
         while rclpy.ok():
             key = self.getKey()
