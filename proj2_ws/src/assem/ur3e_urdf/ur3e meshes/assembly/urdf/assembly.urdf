@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="assembly">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-2.13716366685119E-05 0.000149221104805111 0.0600523598884468"
+        rpy="0 0 0" />
+      <mass
+        value="0.3952921188183" />
+      <inertia
+        ixx="0.000572757707933015"
+        ixy="8.08329103515796E-08"
+        ixz="-4.57575182727164E-07"
+        iyy="0.000585127539494129"
+        iyz="3.50735686813048E-06"
+        izz="0.000655999724998125" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="joint_one_Link">
+    <inertial>
+      <origin
+        xyz="1.24959471798817E-08 -0.00129460930657866 0.148295966011708"
+        rpy="0 0 0" />
+      <mass
+        value="0.860461890591283" />
+      <inertia
+        ixx="0.0014597933918812"
+        ixy="7.03184228765008E-09"
+        ixz="-4.66730400219159E-09"
+        iyy="0.00113011174889334"
+        iyz="3.35026320735981E-05"
+        izz="0.00124683909286954" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/joint_one_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/joint_one_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_one"
+    type="continuous">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="joint_one_Link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="shoulder_Link">
+    <inertial>
+      <origin
+        xyz="2.51114046322189E-06 0.10361114747664 0.11414868788787"
+        rpy="0 0 0" />
+      <mass
+        value="1.86203840169899" />
+      <inertia
+        ixx="0.0202442074297497"
+        ixy="-9.3485142812405E-07"
+        ixz="-1.3281385559615E-07"
+        iyy="0.00213291935426882"
+        iyz="-0.000386114510171416"
+        izz="0.0196972676595457" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/shoulder_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/shoulder_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="shoulder_joint"
+    type="continuous">
+    <origin
+      xyz="0 0 0.1579"
+      rpy="1.5708 0 0" />
+    <parent
+      link="joint_one_Link" />
+    <child
+      link="shoulder_Link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="elbow_Link">
+    <inertial>
+      <origin
+        xyz="-0.113322676925485 8.22165884157244E-07 0.0316926260869444"
+        rpy="0 0 0" />
+      <mass
+        value="0.888421544895747" />
+      <inertia
+        ixx="0.000601520079352115"
+        ixy="-1.26855909573835E-07"
+        ixz="-0.000474316790796415"
+        iyy="0.0067785465758172"
+        iyz="-3.74999981401602E-08"
+        izz="0.00662352874769578" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/elbow_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/elbow_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="elbow"
+    type="continuous">
+    <origin
+      xyz="0 0.24355 -0.00605000000000057"
+      rpy="0 0 -1.5707963267949" />
+    <parent
+      link="shoulder_Link" />
+    <child
+      link="elbow_Link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="wrist_one_Link">
+    <inertial>
+      <origin
+        xyz="3.36339715736555E-08 -0.0125577084456024 -3.73758410365799E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.375034544668565" />
+      <inertia
+        ixx="0.000411744691593677"
+        ixy="-2.67047316609902E-09"
+        ixz="-2.58875501540173E-09"
+        iyy="0.000288359115804002"
+        iyz="-2.38611315709918E-06"
+        izz="0.000316129618677163" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/wrist_one_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/wrist_one_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_one"
+    type="continuous">
+    <origin
+      xyz="-0.2132 0 0.131550000000001"
+      rpy="1.5707963267949 0 -1.5707963267949" />
+    <parent
+      link="elbow_Link" />
+    <child
+      link="wrist_one_Link" />
+    <axis
+      xyz="0 -1 0" />
+  </joint>
+  <link
+    name="wrist_two_Link">
+    <inertial>
+      <origin
+        xyz="-3.43019036100242E-08 0.0125577084817261 -3.73688670235461E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.375034532386756" />
+      <inertia
+        ixx="0.000411744680769772"
+        ixy="-2.66809120698707E-09"
+        ixz="2.58293453002082E-09"
+        iyy="0.000288359105729168"
+        iyz="2.38611280061352E-06"
+        izz="0.000316129610565629" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/wrist_two_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/wrist_two_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_two"
+    type="continuous">
+    <origin
+      xyz="0 0 0.10455"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="wrist_one_Link" />
+    <child
+      link="wrist_two_Link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="ef_Link">
+    <inertial>
+      <origin
+        xyz="-3.86425929557762E-09 -6.8640661927688E-06 -0.0253433897741319"
+        rpy="0 0 0" />
+      <mass
+        value="0.146630876235625" />
+      <inertia
+        ixx="6.4773510144081E-05"
+        ixy="1.01741844648018E-11"
+        ixz="-1.90739681844804E-11"
+        iyy="6.47690349202405E-05"
+        iyz="1.25031151626038E-07"
+        izz="7.43201668746304E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/ef_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.894117647058823 0.894117647058823 0.894117647058823 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://assembly/meshes/ef_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="ef"
+    type="continuous">
+    <origin
+      xyz="0 0 0.0921000000000001"
+      rpy="0 0 0" />
+    <parent
+      link="wrist_two_Link" />
+    <child
+      link="ef_Link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+</robot>
