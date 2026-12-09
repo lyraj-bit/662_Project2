@@ -42,7 +42,7 @@ class KeyboardControlNode(Node):
             'joint_six'
         ]
 
-        self.z_lock = False
+        self.start= True
 
         # Joint position controller publisher
         self.command_pub = self.create_publisher(
@@ -149,6 +149,12 @@ class KeyboardControlNode(Node):
             f"{len(self.pose_trajectory)} points."
         )
     def teleop(self, key):
+        if self.start:
+            pose = [-0.7493688264266587, -0.2026605866202202, 0.367947064810446]
+            target_joint_angles, J = ik(self.current_joint_positions, pose)
+            self.publish_joint_positions(target_joint_angles)
+            self.start = False
+
         if key not in ['w', 's', 'a', 'd', 'r', 'f', 'z']:
             return
 
@@ -195,25 +201,7 @@ class KeyboardControlNode(Node):
             print("New target end-effector position:\n")
             for coord in pose:
                 print(coord)
-                
-        elif ((key == 'r') and (self.z_lock == False)):
-            pose[2] += STEP_SIZE
-            print("New target end-effector position:\n")
-            for coord in pose:
-                print(coord)
 
-        elif ((key == 'f') and (self.z_lock == False)):
-            pose[2] -= STEP_SIZE
-            print("New target end-effector position:\n")
-            for coord in pose:
-                print(coord)
-
-        elif key == 'z':
-            self.z_lock = not self.z_lock
-            if self.z_lock:
-                print("Z-axis movement locked.")
-            else:
-                print("Z-axis movement unlocked.")
 
         # get target joint angles with ik
         target_joint_angles, J = ik(self.current_joint_positions, pose)
@@ -253,12 +241,9 @@ class KeyboardControlNode(Node):
         print("s: Move backward")
         print("a: Move left")
         print("d: Move right")
-        print("r: Move up") 
-        print("f: Move down")
         print("o: Pause/resume recording")
         print("q: Finish recording")
         print("p: Start recording")
-        print("z: Lock/unlock Z-axis movement")
 
         while rclpy.ok():
             key = self.getKey()
@@ -285,6 +270,12 @@ def main(args=None):
     node = KeyboardControlNode()
 
     try:
+        # -0.7493688264266587
+        # -0.2026605866202202
+        # 0.367947064810446
+        # pose = [-0.7493688264266587, -0.2026605866202202, 0.367947064810446]
+        # target_joint_angles, J = ik(self.current_joint_positions, pose)
+        # self.publish_joint_positions(target_joint_angles)
         node.control_loop()
 
     except KeyboardInterrupt:

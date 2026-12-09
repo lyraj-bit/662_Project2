@@ -42,7 +42,7 @@ class Replicate(Node):
         print(trajectory_list[0])
         #Iterate through trajectory and publish the joint angles of each recorded entry to the model. 
         for joint_config in trajectory_list:
-            time.sleep(0.1)
+            time.sleep(0.4)
             print("joint")
             print(joint_config)
             self.joint_position_pub.publish(Float64MultiArray(data =joint_config))
