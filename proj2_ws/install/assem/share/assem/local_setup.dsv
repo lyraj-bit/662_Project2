@@ -1,1 +1,2 @@
-/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/local_setup.dsv
+source;share/assem/environment/ament_prefix_path.sh
+source;share/assem/environment/path.sh

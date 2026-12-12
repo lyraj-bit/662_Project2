@@ -43,17 +43,78 @@ if(NOT DEFINED CMAKE_OBJDUMP)
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/" TYPE DIRECTORY FILES
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/urdf"
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/meshes"
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/launch"
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/worlds"
-    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/config"
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/" TYPE DIRECTORY FILES "")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/" TYPE DIRECTORY FILES "")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/assem" TYPE PROGRAM FILES
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/teleop_trajectory.py"
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/robot_kinematics.py"
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/scripts/replication.py"
     )
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_symlink_install/ament_cmake_symlink_install.cmake")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/package_run_dependencies" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/assem")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/parent_prefix_path" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_index/share/ament_index/resource_index/parent_prefix_path/assem")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/environment" TYPE FILE FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/ament_prefix_path.sh")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/environment" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/ament_prefix_path.dsv")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/environment" TYPE FILE FILES "/opt/ros/humble/share/ament_cmake_core/cmake/environment_hooks/environment/path.sh")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/environment" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/path.dsv")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/local_setup.bash")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/local_setup.sh")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/local_setup.zsh")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/local_setup.dsv")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_environment_hooks/package.dsv")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/ament_index/resource_index/packages" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_index/share/ament_index/resource_index/packages/assem")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem/cmake" TYPE FILE FILES
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_core/assemConfig.cmake"
+    "/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_core/assemConfig-version.cmake"
+    )
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/assem" TYPE FILE FILES "/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem/package.xml")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
