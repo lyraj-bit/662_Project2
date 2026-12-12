@@ -562,7 +562,6 @@
   </sensor>
 </gazebo>
 
-
 <gazebo>
   <plugin filename="libodometry_plugin.so" name="odometry_plugin">
     <frame>pen_link</frame>

@@ -1,0 +1,2 @@
+/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/joint_names_assem.yaml
+/home/rylandf/ENPM662/662_Project2/proj2_ws/install/assem/share/assem//config/control.yaml

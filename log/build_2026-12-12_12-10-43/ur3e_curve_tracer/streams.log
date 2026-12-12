@@ -1,0 +1,41 @@
+[0.725s] Invoking command in '/home/rylandf/ENPM662/662_Project2/Project_2_Example_ur3e_curve_tracer': PYTHONPATH=/home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/ur3e_curve_tracer build --build-base /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build install --record /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/install.log --install-scripts $base/lib/ur3e_curve_tracer --single-version-externally-managed install_data
+[0.913s] running egg_info
+[0.914s] creating ../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info
+[0.914s] writing ../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/PKG-INFO
+[0.914s] writing dependency_links to ../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/dependency_links.txt
+[0.914s] writing entry points to ../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/entry_points.txt
+[0.914s] writing requirements to ../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/requires.txt
+[0.914s] writing top-level names to ../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/top_level.txt
+[0.914s] writing manifest file '../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/SOURCES.txt'
+[0.915s] reading manifest file '../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/SOURCES.txt'
+[0.916s] writing manifest file '../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info/SOURCES.txt'
+[0.916s] running build
+[0.916s] running build_py
+[0.916s] creating /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build
+[0.916s] creating /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib
+[0.916s] creating /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib/ur3e_curve_tracer
+[0.916s] copying ur3e_curve_tracer/live_plot.py -> /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib/ur3e_curve_tracer
+[0.916s] copying ur3e_curve_tracer/__init__.py -> /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib/ur3e_curve_tracer
+[0.916s] copying ur3e_curve_tracer/trace_curve.py -> /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib/ur3e_curve_tracer
+[0.917s] running install
+[0.917s] running install_lib
+[0.918s] creating /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer
+[0.918s] copying /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib/ur3e_curve_tracer/live_plot.py -> /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer
+[0.918s] copying /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib/ur3e_curve_tracer/__init__.py -> /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer
+[0.918s] copying /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build/lib/ur3e_curve_tracer/trace_curve.py -> /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer
+[0.918s] byte-compiling /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer/live_plot.py to live_plot.cpython-310.pyc
+[0.918s] byte-compiling /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer/__init__.py to __init__.cpython-310.pyc
+[0.919s] byte-compiling /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer/trace_curve.py to trace_curve.cpython-310.pyc
+[0.919s] running install_data
+[0.920s] creating /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ament_index
+[0.920s] creating /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ament_index/resource_index
+[0.920s] creating /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ament_index/resource_index/packages
+[0.920s] copying resource/ur3e_curve_tracer -> /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ament_index/resource_index/packages
+[0.920s] copying package.xml -> /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer
+[0.920s] running install_egg_info
+[0.921s] Copying ../build/ur3e_curve_tracer/ur3e_curve_tracer.egg-info to /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages/ur3e_curve_tracer-0.1.0-py3.10.egg-info
+[0.921s] running install_scripts
+[0.936s] Installing live_plot script to /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/ur3e_curve_tracer
+[0.936s] Installing trace_curve script to /home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/ur3e_curve_tracer
+[0.936s] writing list of installed files to '/home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/install.log'
+[0.953s] Invoked command in '/home/rylandf/ENPM662/662_Project2/Project_2_Example_ur3e_curve_tracer' returned '0': PYTHONPATH=/home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/ur3e_curve_tracer build --build-base /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build install --record /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/install.log --install-scripts $base/lib/ur3e_curve_tracer --single-version-externally-managed install_data

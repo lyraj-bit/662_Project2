@@ -1,0 +1,1 @@
+/home/rylandf/ENPM662/662_Project2/proj2_ws/build/assem/ament_cmake_core/assemConfig-version.cmake

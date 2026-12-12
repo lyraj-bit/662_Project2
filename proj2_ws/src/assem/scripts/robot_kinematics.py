@@ -1,20 +1,18 @@
 import numpy as np
 
-# establish DH table (a, d, alpha, theta)
+# UR3e DH table (a, d, alpha, theta offset), matching ur_description
+# FK is expressed in the UR "base" frame (same as "Base" on the teach pendant)
 dh_table = [
-    (0, 0.09982, np.pi/2, 0),
-    (-0.4316, 0, 0, -np.pi/2),
-    (-0.3918, 0, 0, 0),
-    (0, 0.11432, np.pi/2, -np.pi/2),
-    (0, 0.09577, -np.pi/2, 0),
-    (0, 0.04852, 0, 0)
+    (0,        0.15185,  np.pi/2, 0),
+    (-0.24355, 0,        0,       0),
+    (-0.2132,  0,        0,       0),
+    (0,        0.13105,  np.pi/2, 0),
+    (0,        0.08535, -np.pi/2, 0),
+    (0,        0.0921,   0,       0)
 ]
 
-# set matrix from frame 6 to endpoint of tool
-T6tool = np.array([[1, 0, 0, 0], 
-                    [0, -1, 0, -0.06],
-                    [0, 0, -1, 0.133],
-                    [0, 0, 0, 1]])
+# frame 6 to tool tip. Identity = bare flange; put your measured tool offset here
+T6tool = np.eye(4)
 
 # funtion for transformation matrix for each joint
 def tMatrix(a, d, alpha, angle):
@@ -51,11 +49,11 @@ def fk(thetas):
     return T_base, T_prev, T0tool
 
 
-def ik(thetas, target, max_iter=200, step=0.1, tolerance = 1e-5, lam=0.05):    
+def ik(thetas, target, max_iter=500, step=0.1, tolerance = 1e-5, lam=0.05):    
 
     # boundary conditions for joints:
-    q2_min = -np.pi / 2
-    q2_max = np.pi / 2
+    q2_min = -np.pi      # keeps the shoulder above the table
+    q2_max = 0.0
 
     # use current joint angles as initial configuration
     thetas = np.asarray(thetas, dtype=float).copy()
@@ -109,11 +107,10 @@ def ik(thetas, target, max_iter=200, step=0.1, tolerance = 1e-5, lam=0.05):
 
         thetas[1] = np.clip(thetas[1], q2_min, q2_max)
     
-    # normalize q2-q6
-    thetas[2:] = (thetas[2:] + np.pi) % (2 * np.pi) - np.pi
+    # No angle wrapping: UR joints span +/-360 deg, so wrapping can cause a full turn.
+    # Check that the answer really reaches the target.
+    _, _, T_final = fk(thetas)
+    reached = (np.linalg.norm(p_goal - T_final[0:3, 3]) < 1e-3
+               and np.dot(T_final[0:3, 2], z_goal) > 0.999)
 
-    return thetas, J
-
-# print("Jacobian:")
-# np.pprint(J)
-
+    return thetas, reached

@@ -1,0 +1,295 @@
+[0.083s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.083s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7d6e1a96e1d0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7d6e1a96dc00>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7d6e1a96dc00>>, mixin_verb=('build',))
+[0.217s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.218s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.218s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.218s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.218s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.218s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.218s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/rylandf/ENPM662/662_Project2'
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.218s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extensions ['ignore', 'ignore_ament_install']
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extension 'ignore'
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extension 'ignore_ament_install'
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extensions ['colcon_pkg']
+[0.226s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extension 'colcon_pkg'
+[0.228s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extensions ['colcon_meta']
+[0.228s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extension 'colcon_meta'
+[0.228s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extensions ['ros']
+[0.228s] Level 1:colcon.colcon_core.package_identification:_identify(Project_2_Example_ur3e_curve_tracer) by extension 'ros'
+[0.230s] DEBUG:colcon.colcon_core.package_identification:Package 'Project_2_Example_ur3e_curve_tracer' with type 'ros.ament_python' and name 'ur3e_curve_tracer'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extensions ['ignore', 'ignore_ament_install']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'ignore'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'ignore_ament_install'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extensions ['colcon_pkg']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'colcon_pkg'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extensions ['colcon_meta']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'colcon_meta'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extensions ['ros']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'ros'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extensions ['cmake', 'python']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'cmake'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'python'
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extensions ['python_setup_py']
+[0.231s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws) by extension 'python_setup_py'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/build) by extensions ['ignore', 'ignore_ament_install']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/build) by extension 'ignore'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/build) ignored
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/install) by extensions ['ignore', 'ignore_ament_install']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/install) by extension 'ignore'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/install) ignored
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/log) by extensions ['ignore', 'ignore_ament_install']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/log) by extension 'ignore'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/log) ignored
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extensions ['ignore', 'ignore_ament_install']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'ignore'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'ignore_ament_install'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extensions ['colcon_pkg']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'colcon_pkg'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extensions ['colcon_meta']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'colcon_meta'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extensions ['ros']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'ros'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extensions ['cmake', 'python']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'cmake'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'python'
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extensions ['python_setup_py']
+[0.232s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src) by extension 'python_setup_py'
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extensions ['ignore', 'ignore_ament_install']
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extension 'ignore'
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extension 'ignore_ament_install'
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extensions ['colcon_pkg']
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extension 'colcon_pkg'
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extensions ['colcon_meta']
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extension 'colcon_meta'
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extensions ['ros']
+[0.233s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/assem) by extension 'ros'
+[0.234s] DEBUG:colcon.colcon_core.package_identification:Package 'proj2_ws/src/assem' with type 'ros.ament_cmake' and name 'assem'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extensions ['ignore', 'ignore_ament_install']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'ignore'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'ignore_ament_install'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extensions ['colcon_pkg']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'colcon_pkg'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extensions ['colcon_meta']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'colcon_meta'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extensions ['ros']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'ros'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extensions ['cmake', 'python']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'cmake'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'python'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extensions ['python_setup_py']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo) by extension 'python_setup_py'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extensions ['ignore', 'ignore_ament_install']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extension 'ignore'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extension 'ignore_ament_install'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extensions ['colcon_pkg']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extension 'colcon_pkg'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extensions ['colcon_meta']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extension 'colcon_meta'
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extensions ['ros']
+[0.234s] Level 1:colcon.colcon_core.package_identification:_identify(proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo) by extension 'ros'
+[0.235s] DEBUG:colcon.colcon_core.package_identification:Package 'proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo' with type 'ros.ament_cmake' and name 'ur_simulation_gazebo'
+[0.235s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.235s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.235s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.235s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.235s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.257s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.258s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 2 installed packages in /home/rylandf/ENPM662/662_Project2/proj2_ws/install
+[0.259s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 416 installed packages in /opt/ros/humble
+[0.261s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'cmake_args' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'cmake_target' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'cmake_clean_cache' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'cmake_clean_first' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'cmake_force_configure' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'ament_cmake_args' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'catkin_cmake_args' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'assem' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.301s] DEBUG:colcon.colcon_core.verb:Building package 'assem' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rylandf/ENPM662/662_Project2/build/assem', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rylandf/ENPM662/662_Project2/install/assem', 'merge_install': False, 'path': '/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem', 'symlink_install': False, 'test_result_base': None}
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'cmake_args' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'cmake_target' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'cmake_clean_cache' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'cmake_clean_first' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'cmake_force_configure' from command line to 'False'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'ament_cmake_args' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'catkin_cmake_args' from command line to 'None'
+[0.301s] Level 5:colcon.colcon_core.verb:set package 'ur3e_curve_tracer' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.301s] DEBUG:colcon.colcon_core.verb:Building package 'ur3e_curve_tracer' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer', 'merge_install': False, 'path': '/home/rylandf/ENPM662/662_Project2/Project_2_Example_ur3e_curve_tracer', 'symlink_install': False, 'test_result_base': None}
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'cmake_args' from command line to 'None'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'cmake_target' from command line to 'None'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'cmake_clean_cache' from command line to 'False'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'cmake_clean_first' from command line to 'False'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'cmake_force_configure' from command line to 'False'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'ament_cmake_args' from command line to 'None'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'catkin_cmake_args' from command line to 'None'
+[0.302s] Level 5:colcon.colcon_core.verb:set package 'ur_simulation_gazebo' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.302s] DEBUG:colcon.colcon_core.verb:Building package 'ur_simulation_gazebo' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo', 'merge_install': False, 'path': '/home/rylandf/ENPM662/662_Project2/proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo', 'symlink_install': False, 'test_result_base': None}
+[0.302s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.303s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.303s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem' with build type 'ament_cmake'
+[0.303s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem'
+[0.304s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.304s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.304s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.307s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/rylandf/ENPM662/662_Project2/Project_2_Example_ur3e_curve_tracer' with build type 'ament_python'
+[0.307s] Level 1:colcon.colcon_core.shell:create_environment_hook('ur3e_curve_tracer', 'ament_prefix_path')
+[0.307s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/hook/ament_prefix_path.ps1'
+[0.308s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/hook/ament_prefix_path.dsv'
+[0.308s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/hook/ament_prefix_path.sh'
+[0.309s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.309s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.311s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/rylandf/ENPM662/662_Project2/proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo' with build type 'ament_cmake'
+[0.311s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/rylandf/ENPM662/662_Project2/proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo'
+[0.311s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.311s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.317s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rylandf/ENPM662/662_Project2/build/assem': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem -DCMAKE_INSTALL_PREFIX=/home/rylandf/ENPM662/662_Project2/install/assem
+[0.524s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/rylandf/ENPM662/662_Project2/Project_2_Example_ur3e_curve_tracer'
+[0.524s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.524s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.530s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/rylandf/ENPM662/662_Project2/proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo -DCMAKE_INSTALL_PREFIX=/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo
+[1.012s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/rylandf/ENPM662/662_Project2/proj2_ws/src/ur_simulation_gazebo/ur_simulation_gazebo -DCMAKE_INSTALL_PREFIX=/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo
+[1.014s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo -- -j8 -l8
+[1.031s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: install_scripts, check, install_egg_info, install_data, build_py, upload_docs, upload, clean, dist_info, symlink_data, install_lib, register, bdist_rpm, install, build_ext, saveopts, build_clib, test, easy_install, egg_info, extract_messages, rotate, bdist, install_headers, build_scripts, bdist_dumb, bdist_egg, compile_catalog, sdist, update_catalog, develop, build, setopt, alias, init_catalog
+[1.032s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rylandf/ENPM662/662_Project2/Project_2_Example_ur3e_curve_tracer': PYTHONPATH=/home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/ur3e_curve_tracer build --build-base /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build install --record /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/install.log --install-scripts $base/lib/ur3e_curve_tracer --single-version-externally-managed install_data
+[1.041s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo -- -j8 -l8
+[1.047s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo
+[1.055s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ur_simulation_gazebo)
+[1.055s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/rylandf/ENPM662/662_Project2/build/ur_simulation_gazebo
+[1.057s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo' for CMake module files
+[1.057s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo' for CMake config files
+[1.057s] Level 1:colcon.colcon_core.shell:create_environment_hook('ur_simulation_gazebo', 'cmake_prefix_path')
+[1.058s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/hook/cmake_prefix_path.ps1'
+[1.058s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/hook/cmake_prefix_path.dsv'
+[1.058s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/hook/cmake_prefix_path.sh'
+[1.059s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/bin'
+[1.059s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/lib/pkgconfig/ur_simulation_gazebo.pc'
+[1.059s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/lib/python3.10/site-packages'
+[1.059s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/bin'
+[1.059s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.ps1'
+[1.060s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.dsv'
+[1.061s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.sh'
+[1.061s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.bash'
+[1.062s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.zsh'
+[1.063s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/colcon-core/packages/ur_simulation_gazebo)
+[1.063s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ur_simulation_gazebo)
+[1.063s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo' for CMake module files
+[1.063s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo' for CMake config files
+[1.064s] Level 1:colcon.colcon_core.shell:create_environment_hook('ur_simulation_gazebo', 'cmake_prefix_path')
+[1.064s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/hook/cmake_prefix_path.ps1'
+[1.064s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/hook/cmake_prefix_path.dsv'
+[1.064s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/hook/cmake_prefix_path.sh'
+[1.065s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/bin'
+[1.065s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/lib/pkgconfig/ur_simulation_gazebo.pc'
+[1.065s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/lib/python3.10/site-packages'
+[1.065s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/bin'
+[1.066s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.ps1'
+[1.066s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.dsv'
+[1.067s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.sh'
+[1.067s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.bash'
+[1.067s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/ur_simulation_gazebo/package.zsh'
+[1.067s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rylandf/ENPM662/662_Project2/install/ur_simulation_gazebo/share/colcon-core/packages/ur_simulation_gazebo)
+[1.260s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer' for CMake module files
+[1.261s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rylandf/ENPM662/662_Project2/Project_2_Example_ur3e_curve_tracer' returned '0': PYTHONPATH=/home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/ur3e_curve_tracer build --build-base /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/build install --record /home/rylandf/ENPM662/662_Project2/build/ur3e_curve_tracer/install.log --install-scripts $base/lib/ur3e_curve_tracer --single-version-externally-managed install_data
+[1.261s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer' for CMake config files
+[1.261s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib'
+[1.261s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/bin'
+[1.261s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/pkgconfig/ur3e_curve_tracer.pc'
+[1.262s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/lib/python3.10/site-packages'
+[1.262s] Level 1:colcon.colcon_core.shell:create_environment_hook('ur3e_curve_tracer', 'pythonpath')
+[1.262s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/hook/pythonpath.ps1'
+[1.262s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/hook/pythonpath.dsv'
+[1.262s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/hook/pythonpath.sh'
+[1.263s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/bin'
+[1.263s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ur3e_curve_tracer)
+[1.263s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/package.ps1'
+[1.264s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/package.dsv'
+[1.264s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/package.sh'
+[1.264s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/package.bash'
+[1.265s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/ur3e_curve_tracer/package.zsh'
+[1.265s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rylandf/ENPM662/662_Project2/install/ur3e_curve_tracer/share/colcon-core/packages/ur3e_curve_tracer)
+[1.341s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rylandf/ENPM662/662_Project2/build/assem' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/rylandf/ENPM662/662_Project2/proj2_ws/src/assem -DCMAKE_INSTALL_PREFIX=/home/rylandf/ENPM662/662_Project2/install/assem
+[1.342s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rylandf/ENPM662/662_Project2/build/assem': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/build/assem -- -j8 -l8
+[1.368s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rylandf/ENPM662/662_Project2/build/assem' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/rylandf/ENPM662/662_Project2/build/assem -- -j8 -l8
+[1.369s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/rylandf/ENPM662/662_Project2/build/assem': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/rylandf/ENPM662/662_Project2/build/assem
+[1.381s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(assem)
+[1.381s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem' for CMake module files
+[1.382s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/rylandf/ENPM662/662_Project2/build/assem' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/rylandf/ENPM662/662_Project2/build/assem
+[1.382s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem' for CMake config files
+[1.382s] Level 1:colcon.colcon_core.shell:create_environment_hook('assem', 'cmake_prefix_path')
+[1.382s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/hook/cmake_prefix_path.ps1'
+[1.382s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/hook/cmake_prefix_path.dsv'
+[1.383s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/hook/cmake_prefix_path.sh'
+[1.383s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/lib'
+[1.383s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/bin'
+[1.383s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/lib/pkgconfig/assem.pc'
+[1.383s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/lib/python3.10/site-packages'
+[1.384s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/bin'
+[1.384s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.ps1'
+[1.384s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.dsv'
+[1.384s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.sh'
+[1.385s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.bash'
+[1.385s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.zsh'
+[1.385s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rylandf/ENPM662/662_Project2/install/assem/share/colcon-core/packages/assem)
+[1.385s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(assem)
+[1.386s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem' for CMake module files
+[1.386s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem' for CMake config files
+[1.386s] Level 1:colcon.colcon_core.shell:create_environment_hook('assem', 'cmake_prefix_path')
+[1.386s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/hook/cmake_prefix_path.ps1'
+[1.387s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/hook/cmake_prefix_path.dsv'
+[1.387s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/hook/cmake_prefix_path.sh'
+[1.387s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/lib'
+[1.387s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/bin'
+[1.387s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/lib/pkgconfig/assem.pc'
+[1.387s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/lib/python3.10/site-packages'
+[1.388s] Level 1:colcon.colcon_core.environment:checking '/home/rylandf/ENPM662/662_Project2/install/assem/bin'
+[1.388s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.ps1'
+[1.388s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.dsv'
+[1.389s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.sh'
+[1.389s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.bash'
+[1.389s] INFO:colcon.colcon_core.shell:Creating package script '/home/rylandf/ENPM662/662_Project2/install/assem/share/assem/package.zsh'
+[1.389s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/rylandf/ENPM662/662_Project2/install/assem/share/colcon-core/packages/assem)
+[1.390s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.390s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.390s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[1.390s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.393s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.393s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.393s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.401s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[1.402s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rylandf/ENPM662/662_Project2/install/local_setup.ps1'
+[1.402s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rylandf/ENPM662/662_Project2/install/_local_setup_util_ps1.py'
+[1.403s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rylandf/ENPM662/662_Project2/install/setup.ps1'
+[1.404s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rylandf/ENPM662/662_Project2/install/local_setup.sh'
+[1.405s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/rylandf/ENPM662/662_Project2/install/_local_setup_util_sh.py'
+[1.405s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rylandf/ENPM662/662_Project2/install/setup.sh'
+[1.406s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rylandf/ENPM662/662_Project2/install/local_setup.bash'
+[1.407s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rylandf/ENPM662/662_Project2/install/setup.bash'
+[1.407s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/rylandf/ENPM662/662_Project2/install/local_setup.zsh'
+[1.408s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/rylandf/ENPM662/662_Project2/install/setup.zsh'

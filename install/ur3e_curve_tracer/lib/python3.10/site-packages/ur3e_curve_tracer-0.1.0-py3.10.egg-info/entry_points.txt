@@ -1,0 +1,4 @@
+[console_scripts]
+live_plot = ur3e_curve_tracer.live_plot:main
+trace_curve = ur3e_curve_tracer.trace_curve:main
+

@@ -1,295 +1,163 @@
 #!/usr/bin/env python3
-
-# Plan:
-# Create publisher to post joint angles
-# Create subscription to joint states
-# When user presses 'p', start recording
-# Move end effector using keyboard and record XYZ positions
-
-import rclpy
-from rclpy.node import Node
-
-from std_msgs.msg import Float64MultiArray
-from sensor_msgs.msg import JointState
-
 import sys
 import select
-import tty
 import termios
+import time
+import tty
 
 import numpy as np
-import time
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import JointState
+from std_msgs.msg import Float64MultiArray
+from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 from robot_kinematics import fk, ik
 
-# Define step_size and rate of data collection
-STEP_SIZE = 0.05
-RECORD_RATE = 0.01
+SPEED = 0.05            # tool speed, m/s (raise for faster jogging)
+DT = 0.1                # seconds between commands while a key is held
+FIRST_HOLD = 0.55       # covers the keyboard's delay before it auto-repeats
+REPEAT_HOLD = 0.1       # stop this soon after the repeats stop
+MAX_JOINT_STEP = 0.1    # rad per command; larger solutions are rejected
+
+JOINT_NAMES = ['shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint',
+               'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint']
+
+# tool-down starting pose (rad)
+HOME = np.array([0.0, -np.pi / 4, np.pi / 2, -3 * np.pi / 4, -np.pi / 2, 0.0])
+HOME_TIME = 5           # seconds
+
+# key: (axis, direction) in the UR base frame
+MOVES = {'w': (0, 1), 's': (0, -1), 'a': (1, 1), 'd': (1, -1),
+         'r': (2, 1), 'f': (2, -1)}
 
 
 class KeyboardControlNode(Node):
 
     def __init__(self):
-
-        super().__init__('keyboard_control_node')
-
-        self.joint_names = [
-            'joint_one',
-            'shoulder_joint',
-            'elbow_joint',
-            'joint_four',
-            'joint_five',
-            'joint_six'
-        ]
-
-        self.start= True
-
-        # Joint position controller publisher
+        super().__init__('ur_teleop')
+        controller = self.declare_parameter(
+            'controller', 'scaled_joint_trajectory_controller').value
         self.command_pub = self.create_publisher(
-            Float64MultiArray,
-            '/position_controller/commands',
-            10
-        )
-
-        # Sends final trajectory to replication.py
+            JointTrajectory, f'/{controller}/joint_trajectory', 10)
         self.trajectory_pub = self.create_publisher(
-            Float64MultiArray,
-            '/send_trajectory',
-            10
-        )
-
-        # Joint state subscriber
-        self.joint_sub = self.create_subscription(
-            JointState,
-            '/joint_states',
-            self.joint_state_callback,
-            1
-        )
-
-        self.pose_trajectory = []
-
-        self.current_joint_positions = []
-
+            Float64MultiArray, '/send_trajectory', 10)
+        self.create_subscription(
+            JointState, '/joint_states', self.joint_state_callback, 1)
+        self.q = None
         self.recording = False
-        self.paused = False
+        self.trajectory = []
 
-        self.last_record_time = time.time()
-
-        # Save terminal settings
-        self.settings = termios.tcgetattr(sys.stdin)
-
-    # keyboard input
-    def getKey(self):
-
-        tty.setraw(sys.stdin.fileno())
-
-        try:
-            rlist, _, _ = select.select([sys.stdin], [], [], 0.1)
-
-            if rlist:
-                key = sys.stdin.read(1)
-            else:
-                key = ''
-
-        finally:
-            termios.tcsetattr(
-                sys.stdin,
-                termios.TCSADRAIN,
-                self.settings
-            )
-
-        return key
-
-    # store joint state locally when topic is published
     def joint_state_callback(self, msg):
+        positions = dict(zip(msg.name, msg.position))
+        if all(n in positions for n in JOINT_NAMES):
+            self.q = np.array([positions[n] for n in JOINT_NAMES])
 
-        joint_positions = dict(zip(msg.name, msg.position))
+    def go_home(self):
+        print('Waiting for joint states and controller...')
+        while (rclpy.ok() and (self.q is None
+               or self.command_pub.get_subscription_count() == 0)):
+            rclpy.spin_once(self, timeout_sec=0.1)
 
-        # Make sure all required joints exist
-        if all(joint_name in joint_positions for joint_name in self.joint_names):
+        input('Press Enter to move to the start pose (check the area is clear)...')
 
-            q = [
-                joint_positions[joint_name]
-                for joint_name in self.joint_names
-            ]
-
-            self.current_joint_positions = np.array(q)
-
-        # print("JS Callback - Updating Joint States:")
-        # print(self.current_joint_positions)
-
- 
-
-    # send commanded joint states q to controller
-    def publish_joint_positions(self, target_joint_angles):
-
-        msg = Float64MultiArray()
-
-        msg.data = np.asarray(
-            target_joint_angles,
-            dtype=float
-        ).flatten().tolist()
-
+        msg = JointTrajectory(joint_names=JOINT_NAMES)
+        point = JointTrajectoryPoint(positions=HOME.tolist())
+        point.time_from_start.sec = HOME_TIME
+        msg.points = [point]
         self.command_pub.publish(msg)
 
-    # publish recorded trajectory
-    def publish_trajectory(self):
+        deadline = time.time() + 6 * HOME_TIME  # Gazebo can run slowly
+        while rclpy.ok() and time.time() < deadline:
+            rclpy.spin_once(self, timeout_sec=0.1)
+            if np.max(np.abs(self.q - HOME)) < 0.01:
+                print('At start pose')
+                return True
+        print('Did not reach the start pose. Check the active controller.')
+        return False
 
-        msg = Float64MultiArray()
+    def move(self, q_from, axis, direction):
+        """Command one small step from q_from. Returns the new target or None."""
+        pose = fk(q_from)[2][:3, 3].copy()
+        pose[axis] += direction * SPEED * DT
+        target, reached = ik(q_from, pose)
 
-        msg.data = np.asarray(
-            self.pose_trajectory,
-            dtype=float
-        ).flatten().tolist()
+        if not reached or np.max(np.abs(target - q_from)) > MAX_JOINT_STEP:
+            print('Rejected: unreachable or too big a jump')
+            return None
 
-        self.trajectory_pub.publish(msg)
+        msg = JointTrajectory(joint_names=JOINT_NAMES)
+        point = JointTrajectoryPoint(positions=target.tolist())
+        # longer than DT, so the arm is still moving when the next command arrives
+        point.time_from_start.nanosec = int(2 * DT * 1e9)
+        msg.points = [point]
+        self.command_pub.publish(msg)
 
-        self.get_logger().info(
-            f"Published trajectory containing "
-            f"{len(self.pose_trajectory)} points."
-        )
-    def teleop(self, key):
-        if self.start:
-            pose = [-0.7493688264266587, -0.2026605866202202, 0.367947064810446]
-            target_joint_angles, J = ik(self.current_joint_positions, pose)
-            self.publish_joint_positions(target_joint_angles)
-            self.start = False
+        if self.recording:
+            self.trajectory.append(target.tolist())
+        return target
 
-        if key not in ['w', 's', 'a', 'd', 'r', 'f', 'z']:
-            return
-
-        # limit input rate
-        current_time = time.time()
-
-        if current_time - self.last_record_time < RECORD_RATE:
-            return
-
-        self.last_record_time = current_time
-
-        # get current end effector position w/ fk
-        T_base, T_prev, T_current = fk(self.current_joint_positions)
-
-        # for T in T_prev:
-        #     print("Transform Matrix")
-        #     print(T)
-
-        pose = T_current[:3, 3].copy()
-
-        print("Current end-effector position:\n")
-        for coord in pose:
-            print(coord)
-        print("\n")
-        if key == 'w':
-            pose[0] += STEP_SIZE
-            print("New target end-effector position:\n")
-            for coord in pose:
-                print(coord)
-        elif key == 's':
-            pose[0] -= STEP_SIZE
-            print("New target end-effector position:\n")
-            for coord in pose:
-                print(coord)
-
-        elif key == 'd':
-            pose[1] -= STEP_SIZE
-            print("New target end-effector position:\n")
-            for coord in pose:
-                print(coord)
-
-        elif key == 'a':
-            pose[1] += STEP_SIZE
-            print("New target end-effector position:\n")
-            for coord in pose:
-                print(coord)
-
-
-        # get target joint angles with ik
-        target_joint_angles, J = ik(self.current_joint_positions, pose)
-
-        print("\nTarget joint angles:")
-        print(target_joint_angles)
-
-        # publish target joint angles
-        self.publish_joint_positions(target_joint_angles)
-
-        # wait for robot to move and process state callbacks
-        wait_start = time.time()
-
-        while time.time() - wait_start < RECORD_RATE:
-            rclpy.spin_once(self, timeout_sec=0.01)
-
-        T_base, T_prev, measured_T = fk(self.current_joint_positions)
-        # print(measured_T[0:3, 0:3], measured_T[0:3, 3])
-        coords = measured_T[0:3, 3].copy()
-
-        # store in trajectory list
-        if self.recording == True and self.paused == False:
-            self.pose_trajectory.append(np.asarray(target_joint_angles, dtype=float).copy().tolist())
-
-        print("\nNew joint angles:")
-        print(self.current_joint_positions)
-
-        print("\nNew Measured end-effector position")
-        for coord in coords:
-            print(coord)
-        print("\n\n\n")
-
-    # determines current position, waits for movement command, increments position, retrieves new q
     def control_loop(self):
-        print("\nKeyboard control ready.")
-        print("w: Move forward")
-        print("s: Move backward")
-        print("a: Move left")
-        print("d: Move right")
-        print("o: Pause/resume recording")
-        print("q: Finish recording")
-        print("p: Start recording")
+        print('Hold w/s: x  a/d: y  r/f: z  |  p: record  o: pause  q: finish')
+
+        active = None     # movement key currently held
+        q_cmd = None      # last commanded joint target
+        hold_until = 0.0
+        next_step = 0.0
 
         while rclpy.ok():
-            key = self.getKey()
-            rclpy.spin_once(self)
-            if (key == 'p' and self.paused == True) or (key == 'p' and self.recording == False):
-                print("Started Recording")
-                self.recording = True
-                self.paused = False
-            elif key == 'q':
-                print("Stopped Recording")
-                self.recording = False
-                self.publish_trajectory()
-                break
-            elif key == 'o':
-                self.paused = True
-                print("Recording Paused")
-            self.teleop(key)
+            rclpy.spin_once(self, timeout_sec=0)
+
+            # read everything typed since the last pass, so nothing piles up
+            while select.select([sys.stdin], [], [], 0)[0]:
+                key = sys.stdin.read(1)
+                now = time.time()
+                if key in MOVES:
+                    hold_until = now + (REPEAT_HOLD if key == active else FIRST_HOLD)
+                    active = key
+                elif key == 'p':
+                    if not self.trajectory:
+                        self.trajectory.append(self.q.tolist())  # starting pose
+                    self.recording = True
+                    print('Recording')
+                elif key == 'o':
+                    self.recording = False
+                    print('Paused')
+                elif key == 'q':
+                    self.finish()
+                    return
+
+            now = time.time()
+            if active and now > hold_until:
+                active, q_cmd = None, None
+            elif active and now >= next_step:
+                start = self.q if q_cmd is None else q_cmd
+                q_cmd = self.move(start, *MOVES[active])
+                next_step = now + DT
+
+            time.sleep(0.005)
+
+    def finish(self):
+        if self.trajectory:
+            data = np.asarray(self.trajectory).flatten().tolist()
+            self.trajectory_pub.publish(Float64MultiArray(data=data))
+            print(f'Published {len(self.trajectory)} points')
+            time.sleep(1.0)
 
 
 def main(args=None):
-
     rclpy.init(args=args)
-
     node = KeyboardControlNode()
-
+    settings = termios.tcgetattr(sys.stdin)
     try:
-        # -0.7493688264266587
-        # -0.2026605866202202
-        # 0.367947064810446
-        # pose = [-0.7493688264266587, -0.2026605866202202, 0.367947064810446]
-        # target_joint_angles, J = ik(self.current_joint_positions, pose)
-        # self.publish_joint_positions(target_joint_angles)
-        node.control_loop()
-
+        if node.go_home():
+            termios.tcflush(sys.stdin, termios.TCIFLUSH)
+            tty.setcbreak(sys.stdin.fileno())
+            node.control_loop()
     except KeyboardInterrupt:
         pass
-
     finally:
-
-        # Restore terminal settings
-        termios.tcsetattr(
-            sys.stdin,
-            termios.TCSADRAIN,
-            node.settings
-        )
-
+        termios.tcsetattr(sys.stdin, termios.TCSADRAIN, settings)
         node.destroy_node()
         rclpy.shutdown()
 
