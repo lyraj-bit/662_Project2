@@ -139,6 +139,8 @@ class KeyboardControlNode(Node):
 
     def finish(self):
         if self.trajectory:
+            for i in range(len(self.trajectory)):
+                self.trajectory[i][0] = self.trajectory[i][0] + np.pi
             data = np.asarray(self.trajectory).flatten().tolist()
             self.trajectory_pub.publish(Float64MultiArray(data=data))
             print(f'Published {len(self.trajectory)} points')

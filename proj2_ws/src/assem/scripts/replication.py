@@ -29,11 +29,6 @@ class Replicate(Node):
     def replicate(self, msg):
         points = np.array(msg.data).reshape(-1, 6)
  
-        with open('trajectory.csv', 'w', newline='') as f:
-            writer = csv.writer(f)
-            writer.writerow(JOINT_NAMES)
-            writer.writerows(points.tolist())
- 
         input(f'{len(points)} points saved. Clear the area, then press Enter to move...')
  
         traj = JointTrajectory(joint_names=JOINT_NAMES)
