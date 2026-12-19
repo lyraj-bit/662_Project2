@@ -57,7 +57,6 @@ Hold a movement key to move. Directions are in the UR base frame.
 | `o` | Pause recording |
 | `q` | Quit and send the recording |
 
-Replay saves the joint positions to `trajectory.csv` in the folder you run it from. It does not reproduce pauses or original timing.
 
 ## Run on the real UR3e
 
