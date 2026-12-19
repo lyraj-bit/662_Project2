@@ -15,11 +15,14 @@ From the top folder of the repository:
 # UR's Gazebo simulation (not stored in this repo; clone once)
 git clone -b humble https://github.com/UniversalRobots/Universal_Robots_ROS2_Gazebo_Simulation.git proj2_ws/src/ur_simulation_gazebo
 
-cd proj2_ws
+
 source /opt/ros/humble/setup.bash
+cd proj2_ws
+source (exact path of setup.bash) Ex. source /home/pranav/662_Project2/proj2_ws/install/setup.bash
 rosdep update
 rosdep install --ignore-src --from-paths src -y -r
 colcon build --symlink-install
+
 ```
 
 Run `source install/setup.bash` from `proj2_ws` in every new terminal.
