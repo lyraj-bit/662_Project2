@@ -18,10 +18,10 @@ git clone -b humble https://github.com/UniversalRobots/Universal_Robots_ROS2_Gaz
 
 source /opt/ros/humble/setup.bash
 cd proj2_ws
-source (exact path of setup.bash) Ex. source /home/pranav/662_Project2/proj2_ws/install/setup.bash
 rosdep update
 rosdep install --ignore-src --from-paths src -y -r
 colcon build --symlink-install
+source (exact path of setup.bash) Ex. source /home/pranav/662_Project2/proj2_ws/install/setup.bash
 
 ```
 
